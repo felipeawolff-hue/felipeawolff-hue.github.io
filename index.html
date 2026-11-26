@@ -1,2050 +1,897 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Felipe Wolff — Automation & AI Solutions Developer. I build intelligent assistants, API integrations, and workflow automations." />
-  <title>Felipe Wolff — Automation & AI Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Felipe Wolff — Automation engineer. I build systems that handle the work you shouldn't have to do manually.">
+  <title>Felipe Wolff — Automation Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ── Reset & Variables ─────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #0a0d12;
-      --bg2:       #0f1318;
-      --bg3:       #151a22;
-      --border:    #1e2530;
-      --accent:    #00d4aa;
-      --accent2:   #0098ff;
-      --text:      #e2e8f0;
-      --muted:     #6b7a90;
-      --card:      #111720;
-      --radius:    12px;
-      --transition: 0.3s ease;
+      --bg: #fafaf7;
+      --text: #18181b;
+      --muted: #71717a;
+      --light: #a1a1aa;
+      --accent: #1d4ed8;
+      --accent-h: #1e40af;
+      --border: #d4d4d8;
+      --surface: #f0efeb;
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --max-w: 940px;
+      --px: 2rem;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
-    a:hover { color: var(--accent2); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-h); text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    img { display: block; max-width: 100%; }
 
-    /* ── Scrollbar ──────────────────────────────────────────── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding-left: var(--px); padding-right: var(--px); }
 
-    /* ── Nav ────────────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: rgba(10,13,18,0.85);
-      backdrop-filter: blur(12px);
+    /* ── Nav ─────────────────────────────────── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,250,247,0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 0 1.5rem;
-      height: 64px;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--px);
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-      color: var(--accent);
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1.125rem;
       font-weight: 500;
-      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
     }
-
-    .nav-logo span { color: var(--muted); }
+    .nav-name:hover { text-decoration: none; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.75rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--muted);
       font-size: 0.875rem;
-      font-weight: 500;
-      transition: color var(--transition);
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
     }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-    .nav-links a:hover { color: var(--text); }
-
-    /* Language Switcher */
-    .lang-switcher {
+    .nav-lang {
       display: flex;
-      gap: 4px;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px;
+      gap: 0.25rem;
+      margin-left: 0.5rem;
+      padding-left: 1rem;
+      border-left: 1px solid var(--border);
     }
 
-    .lang-btn {
+    .nav-lang button {
       background: none;
       border: none;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--sans);
       font-size: 0.75rem;
       font-weight: 500;
+      color: var(--light);
       cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 5px;
-      transition: all var(--transition);
-      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      transition: color 0.15s;
     }
+    .nav-lang button:hover { color: var(--text); }
+    .nav-lang button.active { color: var(--text); background: var(--surface); }
 
-    .lang-btn.active {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    .lang-btn:hover:not(.active) {
-      color: var(--text);
-      background: var(--border);
-    }
-
-    /* Hamburger */
     .nav-toggle {
       display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
       background: none;
       border: none;
-      padding: 4px;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 4px;
     }
-
     .nav-toggle span {
       display: block;
-      width: 22px;
-      height: 2px;
+      width: 20px;
+      height: 1.5px;
       background: var(--text);
-      border-radius: 2px;
-      transition: all var(--transition);
+      transition: transform 0.2s;
     }
 
-    /* ── Sections ────────────────────────────────────────────── */
-    section { padding: 5rem 1.5rem; }
-    .container { max-width: 1100px; margin: 0 auto; }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
+    /* ── Hero ─────────────────────────────────── */
+    .hero {
+      padding: 8rem 0 6rem;
     }
 
-    .section-title {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 560px;
-      margin-bottom: 3rem;
-    }
-
-    /* ── Hero ────────────────────────────────────────────────── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 64px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* grid background */
-    #hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0,212,170,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,212,170,0.04) 1px, transparent 1px);
-      background-size: 50px 50px;
-      pointer-events: none;
-    }
-
-    /* radial glow */
-    #hero::after {
-      content: '';
-      position: absolute;
-      top: 20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(ellipse, rgba(0,212,170,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0,212,170,0.08);
-      border: 1px solid rgba(0,212,170,0.2);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 680px;
       margin-bottom: 1.5rem;
     }
 
-    .hero-badge::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.4); }
-    }
-
-    .hero-name {
-      font-size: clamp(2.5rem, 7vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -1.5px;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-name .accent { color: var(--accent); }
-
-    .hero-role {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.9rem, 2vw, 1.1rem);
+    .hero-sub {
+      font-size: 1.0625rem;
       color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-      color: var(--text);
-      line-height: 1.7;
-      max-width: 620px;
+      max-width: 520px;
       margin-bottom: 2.5rem;
-    }
-
-    .hero-tagline em {
-      font-style: normal;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Video placeholder */
-    .video-placeholder {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.65;
     }
 
     .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
+      background: var(--text);
+      color: var(--bg);
       padding: 0.75rem 1.5rem;
-      border-radius: var(--radius);
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all var(--transition);
-      cursor: pointer;
-      border: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
     }
+    .hero-cta:hover { background: #333; color: var(--bg); text-decoration: none; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover {
-      background: #00efc0;
-      color: var(--bg);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(0,212,170,0.3);
-    }
-
-    .btn-secondary {
-      background: var(--bg3);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* ── About ───────────────────────────────────────────────── */
-    #about { background: var(--bg2); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .about-text p {
+    .hero-avail {
+      display: inline-block;
+      margin-left: 1.25rem;
+      font-size: 0.875rem;
       color: var(--muted);
+    }
+
+    /* ── Section shared ───────────────────────── */
+    .section { padding: 5rem 0; }
+    .section + .section { border-top: 1px solid var(--border); }
+
+    .section-head {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
       margin-bottom: 1rem;
-      font-size: 0.95rem;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── About ────────────────────────────────── */
+    .about-body {
+      display: grid;
+      grid-template-columns: 5fr 3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p { margin-bottom: 1rem; color: var(--text); }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-side {
+      position: relative;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 500;
+      color: var(--light);
+      user-select: none;
+    }
+
+    .about-facts {
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
       line-height: 1.8;
     }
 
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 600;
+    /* ── Work ─────────────────────────────────── */
+    .project {
+      padding: 2.5rem 0;
+    }
+    .project + .project {
+      border-top: 1px solid var(--border);
     }
 
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .stat-card {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-    }
-
-    .stat-number {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* Avatar */
-    .about-visual {
+    .project-top {
       display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .avatar-box {
-      position: relative;
-      width: 280px;
-      height: 280px;
-    }
-
-    .avatar-ring {
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      border: 1px solid rgba(0,212,170,0.2);
-      animation: spin 20s linear infinite;
-    }
-
-    .avatar-ring::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 50%;
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      transform: translateX(-50%);
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--bg3) 0%, #1a2535 100%);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      overflow: hidden;
-    }
-
-    .avatar-icon {
-      font-size: 4rem;
-      line-height: 1;
-    }
-
-    .avatar-name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      letter-spacing: 1px;
-    }
-
-    .avatar-title {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 0 1.5rem;
-    }
-
-    /* ── Skills ──────────────────────────────────────────────── */
-    #skills { background: var(--bg); }
-
-    .skills-categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-category {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color var(--transition);
-    }
-
-    .skill-category:hover { border-color: rgba(0,212,170,0.3); }
-
-    .skill-category-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      transition: all var(--transition);
-    }
-
-    .tag:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ── Projects ────────────────────────────────────────────── */
-    #projects { background: var(--bg2); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: all var(--transition);
-      display: grid;
-      grid-template-columns: 280px 1fr;
-    }
-
-    .project-card:hover {
-      border-color: rgba(0,212,170,0.3);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-    }
-
-    .project-card.featured {
-      border-color: rgba(0,212,170,0.2);
-      background: linear-gradient(135deg, #0f1a22 0%, var(--card) 100%);
-    }
-
-    .project-visual {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-mockup {
-      width: 100%;
-      height: 100%;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .mockup-jarvis {
-      background: linear-gradient(135deg, #0a1a15 0%, #0d2018 50%, #071510 100%);
-    }
-
-    .mockup-finance {
-      background: linear-gradient(135deg, #0a0f1a 0%, #0d1525 50%, #071018 100%);
-    }
-
-    .mockup-ninja {
-      background: linear-gradient(135deg, #1a0a0a 0%, #250d0d 50%, #1a0505 100%);
-    }
-
-    .mockup-email {
-      background: linear-gradient(135deg, #0a0a1a 0%, #0d0d25 50%, #070718 100%);
-    }
-
-    .mockup-jobhunter {
-      background: linear-gradient(135deg, #0f1a0a 0%, #162510 50%, #0a1a05 100%);
-    }
-
-    .mockup-videostudio {
-      background: linear-gradient(135deg, #150a1a 0%, #200d25 50%, #100718 100%);
-    }
-
-    .mockup-icon {
-      font-size: 3rem;
-      line-height: 1;
-    }
-
-    .mockup-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 80%;
-    }
-
-    .mockup-line {
-      height: 2px;
-      border-radius: 2px;
-      opacity: 0.4;
-    }
-
-    .mockup-line.green { background: var(--accent); width: 70%; }
-    .mockup-line.blue { background: var(--accent2); width: 50%; }
-    .mockup-line.muted { background: var(--muted); width: 85%; }
-    .mockup-line.short { width: 35%; }
-
-    .project-info {
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-header {
-      display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
       margin-bottom: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .project-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.3;
+    .project h3 {
+      font-family: var(--serif);
+      font-size: 1.375rem;
+      font-weight: 500;
     }
 
     .project-status {
-      flex-shrink: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 3px 10px;
-      border-radius: 999px;
+      font-size: 0.75rem;
       font-weight: 500;
-    }
-
-    .status-prod {
-      background: rgba(0,212,170,0.1);
-      border: 1px solid rgba(0,212,170,0.3);
-      color: var(--accent);
-    }
-
-    .status-working {
-      background: rgba(0,152,255,0.1);
-      border: 1px solid rgba(0,152,255,0.3);
-      color: var(--accent2);
-    }
-
-    .status-built {
-      background: rgba(255,165,0,0.1);
-      border: 1px solid rgba(255,165,0,0.3);
-      color: #ffa500;
-    }
-
-    .project-desc {
       color: var(--muted);
-      font-size: 0.875rem;
-      line-height: 1.7;
-      margin-bottom: 1rem;
-      flex: 1;
-    }
-
-    .project-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 1.25rem;
-    }
-
-    .project-features li {
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .project-features li::before {
-      content: '→';
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      flex-shrink: 0;
-    }
-
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .tech-tag {
-      background: var(--bg3);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 3px;
       padding: 2px 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .project p {
       color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 0.75rem;
     }
 
-    .project-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
-      border: 1px solid rgba(0,212,170,0.2);
-      border-radius: 6px;
-      padding: 5px 12px;
-      transition: all var(--transition);
-    }
-
-    .project-link:hover {
-      background: rgba(0,212,170,0.1);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* ── Services ────────────────────────────────────────────── */
-    #services { background: var(--bg); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .service-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      transition: all var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      opacity: 0;
-      transition: opacity var(--transition);
-    }
-
-    .service-card:hover {
-      border-color: rgba(0,212,170,0.2);
-      transform: translateY(-3px);
-    }
-
-    .service-card:hover::before { opacity: 1; }
-
-    .service-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      line-height: 1;
-    }
-
-    .service-title {
-      font-size: 1rem;
-      font-weight: 700;
+    .project-meta {
+      font-size: 0.8125rem;
+      color: var(--light);
       margin-bottom: 0.5rem;
     }
 
-    .service-desc {
+    .project-link {
+      font-size: 0.875rem;
+    }
+
+    .project.featured {
+      padding: 3rem 0;
+    }
+
+    .project.featured h3 {
+      font-size: 1.625rem;
+    }
+
+    .project.featured .project-desc-long {
+      max-width: 640px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin: 1rem 0;
+      padding: 0;
+    }
+    .project-highlights li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.875rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.7;
-      margin-bottom: 1rem;
+      margin-bottom: 0.375rem;
+    }
+    .project-highlights li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 4px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 50%;
+    }
+
+    /* ── Services ─────────────────────────────── */
+    .services-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .service h3 {
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .service p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
     }
 
     .service-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      background: rgba(0,212,170,0.08);
-      border-radius: 4px;
-      padding: 3px 8px;
-      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text);
     }
 
-    /* ── Testimonials ────────────────────────────────────────── */
-    #testimonials { background: var(--bg2); }
-
-    .testimonials-placeholder {
-      text-align: center;
-      padding: 4rem 2rem;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    .testimonials-placeholder .icon { font-size: 3rem; margin-bottom: 1rem; }
-
-    .testimonials-placeholder p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 400px;
-      margin: 0 auto 1.5rem;
-    }
-
-    /* ── Contact ─────────────────────────────────────────────── */
-    #contact { background: var(--bg); }
-
-    .contact-grid {
+    /* ── Contact ──────────────────────────────── */
+    .contact-body {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
     }
 
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: all var(--transition);
-      color: var(--text);
-    }
-
-    .contact-link:hover {
-      border-color: rgba(0,212,170,0.3);
-      color: var(--accent);
-      transform: translateX(4px);
-    }
-
-    .contact-link-icon {
-      font-size: 1.25rem;
-      width: 32px;
-      text-align: center;
-    }
-
-    .contact-link-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .contact-link-label {
-      font-size: 0.7rem;
+    .contact-info p {
       color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      margin-bottom: 1.5rem;
     }
 
-    .contact-link-value {
-      font-size: 0.9rem;
+    .contact-channels {
+      list-style: none;
+      padding: 0;
+    }
+
+    .contact-channels li {
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-channels .ch-label {
+      display: block;
+      font-size: 0.75rem;
       font-weight: 500;
+      color: var(--light);
+      margin-bottom: 0.125rem;
+      letter-spacing: 0.03em;
     }
 
-    /* Form */
+    .contact-channels a {
+      font-size: 0.9375rem;
+    }
+
     .contact-form {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .form-group label {
-      font-size: 0.8rem;
-      color: var(--muted);
+    .field label {
+      display: block;
+      font-size: 0.8125rem;
       font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0.375rem;
     }
 
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      background: var(--card);
+    .field input,
+    .field textarea,
+    .field select {
+      display: block;
+      width: 100%;
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
       color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.875rem;
-      transition: border-color var(--transition);
       outline: none;
+      transition: border-color 0.15s;
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
       border-color: var(--accent);
     }
 
-    .form-group textarea { resize: vertical; min-height: 120px; }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .field select option { background: #fff; }
 
-    .form-group select option { background: var(--bg3); }
+    .form-submit {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: #333; }
 
-    /* ── Footer ──────────────────────────────────────────────── */
-    footer {
-      background: var(--bg2);
+    /* ── Footer ───────────────────────────────── */
+    .site-footer {
       border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      text-align: center;
+      padding: 2rem 0;
     }
 
-    .footer-content {
-      max-width: 1100px;
-      margin: 0 auto;
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.875rem;
-      color: var(--accent);
-    }
-
-    .footer-copy {
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.8125rem;
+      color: var(--light);
     }
 
     .footer-links {
       display: flex;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
     .footer-links a {
-      font-size: 0.8rem;
-      color: var(--muted);
-      transition: color var(--transition);
+      color: var(--light);
+      text-decoration: none;
     }
+    .footer-links a:hover { color: var(--text); }
 
-    .footer-links a:hover { color: var(--accent); }
-
-    /* ── Animations ──────────────────────────────────────────── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .fade-in-delay-1 { transition-delay: 0.1s; }
-    .fade-in-delay-2 { transition-delay: 0.2s; }
-    .fade-in-delay-3 { transition-delay: 0.3s; }
-
-    /* ── Responsive ──────────────────────────────────────────── */
+    /* ── Responsive ───────────────────────────── */
     @media (max-width: 768px) {
+      :root { --px: 1.25rem; }
+
       .nav-links { display: none; }
       .nav-links.open {
         display: flex;
         flex-direction: column;
         position: fixed;
-        top: 64px;
-        left: 0; right: 0;
-        background: var(--bg2);
-        border-bottom: 1px solid var(--border);
-        padding: 1.5rem;
-        gap: 1rem;
+        top: 56px; left: 0; right: 0; bottom: 0;
+        background: var(--bg);
+        padding: 2rem var(--px);
+        gap: 1.25rem;
+        z-index: 99;
+      }
+      .nav-links.open .nav-lang {
+        border-left: none;
+        padding-left: 0;
+        margin-left: 0;
+        margin-top: 1rem;
       }
       .nav-toggle { display: flex; }
 
-      section { padding: 3.5rem 1.25rem; }
+      .hero { padding: 5rem 0 4rem; }
+      .hero h1 { font-size: clamp(2rem, 7vw, 2.75rem); }
 
-      .about-grid { grid-template-columns: 1fr; }
-      .about-visual { display: none; }
-      .about-stats { grid-template-columns: 1fr 1fr; }
+      .section { padding: 3.5rem 0; }
 
-      .project-card { grid-template-columns: 1fr; }
-      .project-visual { min-height: 180px; }
+      .about-body { grid-template-columns: 1fr; gap: 2rem; }
+      .about-side { order: -1; }
+      .about-photo { max-width: 240px; aspect-ratio: 1; }
 
-      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .footer-content { flex-direction: column; text-align: center; }
+      .services-list { grid-template-columns: 1fr; gap: 2rem; }
+
+      .contact-body { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .footer-inner { flex-direction: column; gap: 0.75rem; }
     }
 
     @media (max-width: 480px) {
-      .hero-name { letter-spacing: -1px; }
-      .hero-cta { flex-direction: column; }
-      .btn { width: 100%; justify-content: center; }
+      .hero-cta { width: 100%; justify-content: center; }
+      .hero-avail { display: block; margin-left: 0; margin-top: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── NAV ──────────────────────────────────────────────────── -->
-<nav>
-  <div class="nav-logo">fw<span>.</span>dev</div>
-
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#about"       data-i18n="nav_about">About</a></li>
-    <li><a href="#skills"      data-i18n="nav_skills">Skills</a></li>
-    <li><a href="#projects"    data-i18n="nav_projects">Projects</a></li>
-    <li><a href="#services"    data-i18n="nav_services">Services</a></li>
-    <li><a href="#contact"     data-i18n="nav_contact">Contact</a></li>
-    <li><a href="video-studio.html" style="color:var(--accent2);font-weight:600;">⚡ Video Studio</a></li>
-    <li>
-      <div class="lang-switcher">
-        <button class="lang-btn active" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" onclick="setLang('es')">ES</button>
-        <button class="lang-btn" onclick="setLang('pt')">PT</button>
-      </div>
-    </li>
-  </ul>
-
-  <button class="nav-toggle" id="nav-toggle" aria-label="Menu" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </button>
+<!-- Nav -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-name">Felipe Wolff</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#work" data-i18n="nav_work">Work</a></li>
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      <li>
+        <div class="nav-lang">
+          <button class="active" onclick="setLang('en')">EN</button>
+          <button onclick="setLang('es')">ES</button>
+          <button onclick="setLang('pt')">PT</button>
+        </div>
+      </li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<!-- ── HERO ─────────────────────────────────────────────────── -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge" data-i18n="hero_badge">Available for freelance</div>
-      <h1 class="hero-name">Felipe <span class="accent">Wolff</span></h1>
-      <p class="hero-role mono" data-i18n="hero_role">Automation &amp; AI Solutions Developer</p>
-
-      <p class="hero-tagline">
-        <span data-i18n="hero_tagline_pre">"I build </span><em data-i18n="hero_tagline_em">digital employees</em><span data-i18n="hero_tagline_post"> — AI-powered automations that work 24/7 so you don't have to."</span>
-      </p>
-
-      <div class="video-placeholder">
-        <span>▶</span>
-        <span data-i18n="hero_video">Presentation video coming soon (HeyGen AI Avatar)</span>
-      </div>
-
-      <div class="hero-cta">
-        <a href="https://www.upwork.com/freelancers/felipeawolff" target="_blank" class="btn btn-primary">
-          <span>⚡</span> <span data-i18n="cta_hire">Hire me on Upwork</span>
-        </a>
-        <a href="#projects" class="btn btn-secondary">
-          <span data-i18n="cta_projects">View Projects</span> <span>→</span>
-        </a>
-      </div>
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <h1 data-i18n="hero_title">I build systems that run without you.</h1>
+    <p class="hero-sub" data-i18n="hero_sub">Automation engineer based in S&atilde;o Paulo. Python, AI, APIs &mdash; everything that makes manual work disappear.</p>
+    <div>
+      <a href="https://www.upwork.com/freelancers/felipeawolff" target="_blank" class="hero-cta" data-i18n="hero_cta">Hire me on Upwork</a>
+      <span class="hero-avail" data-i18n="hero_avail">Available for freelance</span>
     </div>
   </div>
 </section>
 
-<!-- ── ABOUT ─────────────────────────────────────────────────── -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
+<!-- About -->
+<section class="section" id="about">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="about_title">About</h2>
+    <div class="about-body">
       <div class="about-text">
-        <p class="section-label" data-i18n="about_label">// about me</p>
-        <h2 class="section-title" data-i18n="about_title">Building automations<br/>that actually work</h2>
-        <p data-i18n="about_p1">
-          Automation developer specializing in <strong>AI-powered solutions</strong>. I build intelligent assistants, API integrations, and workflow automations using Python, FastAPI, and modern AI models.
-        </p>
-        <p data-i18n="about_p2">
-          From personal AI assistants to enterprise-grade automation pipelines — I turn <strong>repetitive tasks into autonomous systems</strong> that save real time and real money.
-        </p>
-        <p data-i18n="about_p3">
-          Based in <strong>São Paulo, Brazil</strong> · Available for remote freelance work globally.
-        </p>
-
-        <div class="about-stats">
-          <div class="stat-card fade-in fade-in-delay-1">
-            <div class="stat-number">4+</div>
-            <div class="stat-label" data-i18n="stat_projects">Projects in production</div>
-          </div>
-          <div class="stat-card fade-in fade-in-delay-2">
-            <div class="stat-number">431+</div>
-            <div class="stat-label" data-i18n="stat_memory">Conversations indexed in AI memory</div>
-          </div>
-          <div class="stat-card fade-in fade-in-delay-3">
-            <div class="stat-number">3</div>
-            <div class="stat-label" data-i18n="stat_ai">AI layers (never offline)</div>
-          </div>
-          <div class="stat-card fade-in">
-            <div class="stat-number">10+</div>
-            <div class="stat-label" data-i18n="stat_integrations">API integrations built</div>
-          </div>
-        </div>
+        <p data-i18n="about_p1">I specialize in turning repetitive processes into autonomous systems. If a task requires a person to log in, check something, copy data, or send a message on a schedule &mdash; I build the system that does it instead.</p>
+        <p data-i18n="about_p2">My work sits at the intersection of backend engineering and AI: Python and FastAPI for the infrastructure, language models for the intelligence, and APIs to connect everything together. The result is software that works around the clock without supervision.</p>
+        <p data-i18n="about_p3">Four products shipped and in production. Two apps deployed across web and Android from a single codebase. Over ten API integrations built and maintained. Based in S&atilde;o Paulo, working remotely with clients worldwide.</p>
       </div>
-
-      <div class="about-visual">
-        <div class="avatar-box">
-          <div class="avatar-ring"></div>
-          <div class="avatar-inner">
-            <div class="avatar-icon">🤖</div>
-            <div class="avatar-name">FELIPE WOLFF</div>
-            <div class="avatar-title" data-i18n="avatar_title">Automation & AI Developer · São Paulo, BR</div>
-          </div>
+      <div class="about-side">
+        <div class="about-photo">
+          <img src="photo.jpg" alt="Felipe Wolff" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+          <div class="about-photo-fallback" hidden>FW</div>
+        </div>
+        <div class="about-facts" data-i18n="about_facts">
+          S&atilde;o Paulo, Brazil<br>
+          Remote &middot; Full availability
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── SKILLS ─────────────────────────────────────────────────── -->
-<section id="skills">
-  <div class="container">
-    <p class="section-label" data-i18n="skills_label">// tech stack</p>
-    <h2 class="section-title" data-i18n="skills_title">Tools &amp; Technologies</h2>
-    <p class="section-desc" data-i18n="skills_desc">The technologies I use to build automation solutions and AI-powered systems.</p>
+<!-- Work -->
+<section class="section" id="work">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="work_title">Work</h2>
+    <p class="section-intro" data-i18n="work_intro">Finished products in production. No prototypes, no tutorials.</p>
 
-    <div class="skills-categories">
-      <div class="skill-category fade-in">
-        <div class="skill-category-title">🤖 <span data-i18n="skill_cat_ai_auto">AI Automation &amp; Workflow</span></div>
-        <div class="skill-tags">
-          <span class="tag">Gemini 2.5 Flash</span>
-          <span class="tag">Groq / Llama</span>
-          <span class="tag">OpenAI GPT</span>
-          <span class="tag">Claude API</span>
-          <span class="tag">Ollama</span>
-          <span class="tag">Function Calling</span>
-          <span class="tag">Multi-layer Fallback</span>
-        </div>
+    <!-- CashFlow -->
+    <div class="project featured">
+      <div class="project-top">
+        <h3 data-i18n="p1_name">CashFlow</h3>
+        <span class="project-status" data-i18n="p1_status">Production</span>
       </div>
+      <p class="project-meta" data-i18n="p1_type">Personal finance app &middot; Web + Android</p>
+      <p data-i18n="p1_desc">Complete personal finance system with seven modules: dashboard, transactions, the 6-Jar allocation method, the Dabasir debt elimination plan, a 30-day financial challenge, side income tracking, and full data management. Runs as a web app and an Android APK built from the same HTML codebase via Capacitor 8. All data stays on-device; Google Drive backup through OAuth gives the user full ownership. Zero server costs.</p>
+      <ul class="project-highlights">
+        <li data-i18n="p1_h1">Single HTML file wrapped in Capacitor 8 &mdash; one codebase, two platforms</li>
+        <li data-i18n="p1_h2">Google Drive backup via OAuth (drive.file scope) &mdash; user owns their data</li>
+        <li data-i18n="p1_h3">Carry-over logic: unpaid expenses accumulate across months automatically</li>
+      </ul>
+      <p class="project-meta">HTML/JS, Capacitor 8, SQLite, Google Drive API, Kotlin</p>
+      <a href="https://app.tacianawolff.com.br" target="_blank" class="project-link" data-i18n="p1_link">app.tacianawolff.com.br</a>
+    </div>
 
-      <div class="skill-category fade-in fade-in-delay-1">
-        <div class="skill-category-title">⚙️ <span data-i18n="skill_cat_backend">Python + FastAPI</span></div>
-        <div class="skill-tags">
-          <span class="tag">Python 3.11+</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">SQLAlchemy</span>
-          <span class="tag">Pydantic</span>
-          <span class="tag">asyncio</span>
-          <span class="tag">APScheduler</span>
-        </div>
+    <!-- Tracker -->
+    <div class="project">
+      <div class="project-top">
+        <h3 data-i18n="p2_name">Daily Tracker</h3>
+        <span class="project-status" data-i18n="p2_status">Production</span>
       </div>
+      <p class="project-meta" data-i18n="p2_type">Habit &amp; health tracking &middot; Android + Web</p>
+      <p data-i18n="p2_desc">Daily consistency tracker with streaks, deployed as a native Android app (Kotlin WebView) and a web app. Triple persistence: localStorage for speed, Google Drive for portability, Supabase for real-time sync. Google Sign-In with JWT decode and persistent sessions. No npm, no Capacitor &mdash; pure Kotlin wrapping a web interface for native Android performance.</p>
+      <p class="project-meta">Kotlin, WebView, Supabase, Google Drive API, Google Sign-In</p>
+      <a href="https://tracker.tacianawolff.com.br" target="_blank" class="project-link" data-i18n="p2_link">tracker.tacianawolff.com.br</a>
+    </div>
 
-      <div class="skill-category fade-in fade-in-delay-2">
-        <div class="skill-category-title">📅 <span data-i18n="skill_cat_gws">Google Workspace</span></div>
-        <div class="skill-tags">
-          <span class="tag">Calendar API</span>
-          <span class="tag">Gmail API</span>
-          <span class="tag">Drive API</span>
-          <span class="tag">OAuth2</span>
-          <span class="tag">Apps Script</span>
-          <span class="tag">Google Sheets</span>
-        </div>
+    <!-- Job Hunter -->
+    <div class="project">
+      <div class="project-top">
+        <h3 data-i18n="p3_name">Job Hunter</h3>
+        <span class="project-status" data-i18n="p3_status">Production</span>
       </div>
+      <p class="project-meta" data-i18n="p3_type">Multi-platform freelance job monitor</p>
+      <p data-i18n="p3_desc">Automated scanner that monitors seven freelance platforms &mdash; Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, and Fiverr &mdash; for matching opportunities. Uses undetected-chromedriver with per-platform anti-bot bypass, configurable search profiles via APScheduler, and instant Telegram notifications. Deduplication through Supabase prevents duplicate alerts.</p>
+      <p class="project-meta">Python, undetected-chromedriver, Telegram API, Supabase, APScheduler</p>
+    </div>
 
-      <div class="skill-category fade-in fade-in-delay-3">
-        <div class="skill-category-title">✈️ <span data-i18n="skill_cat_tg">Telegram Bot Development</span></div>
-        <div class="skill-tags">
-          <span class="tag">Telegram Bot API</span>
-          <span class="tag">Webhook</span>
-          <span class="tag">Tool Calling</span>
-          <span class="tag">Inline Keyboards</span>
-          <span class="tag">Notifications</span>
-        </div>
+    <!-- Volume Profile -->
+    <div class="project">
+      <div class="project-top">
+        <h3 data-i18n="p4_name">Volume Profile</h3>
+        <span class="project-status" data-i18n="p4_status">Production</span>
       </div>
+      <p class="project-meta" data-i18n="p4_type">NinjaTrader 8 custom indicator &middot; C#</p>
+      <p data-i18n="p4_desc">Custom tick-by-tick Volume Profile indicator for NinjaTrader 8 with session data tracking, buy/sell volume separation, and Value Area calculation. Includes region export/import via CSV for persistent analysis across sessions. Built as the foundation for advanced market structure tools.</p>
+      <p class="project-meta">C#, NinjaScript, SharpDX, Volume Profile</p>
+    </div>
+  </div>
+</section>
 
-      <div class="skill-category fade-in">
-        <div class="skill-category-title">🕷️ <span data-i18n="skill_cat_scraping">Web Scraping</span></div>
-        <div class="skill-tags">
-          <span class="tag">undetected-chromedriver</span>
-          <span class="tag">Playwright</span>
-          <span class="tag">BeautifulSoup</span>
-          <span class="tag">Anti-bot bypass</span>
-          <span class="tag">Selenium</span>
-          <span class="tag">Multi-platform</span>
-        </div>
+<!-- Services -->
+<section class="section" id="services">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="svc_title">Services</h2>
+    <p class="section-intro" data-i18n="svc_intro">What I build for clients. Scope and price depend on complexity.</p>
+
+    <div class="services-list">
+      <div class="service">
+        <h3 data-i18n="svc1_name">AI Assistants &amp; Automation</h3>
+        <p data-i18n="svc1_desc">End-to-end automation pipelines connecting AI models to your existing tools. Custom assistants with multi-layer fallback, memory, tool calling, and multi-platform access. From idea to production.</p>
+        <span class="service-price" data-i18n="svc1_price">$300 &ndash; $2,000</span>
       </div>
-
-      <div class="skill-category fade-in fade-in-delay-1">
-        <div class="skill-category-title">🔌 <span data-i18n="skill_cat_api">API Integration</span></div>
-        <div class="skill-tags">
-          <span class="tag">REST</span>
-          <span class="tag">OAuth2</span>
-          <span class="tag">GraphQL</span>
-          <span class="tag">JWT</span>
-          <span class="tag">Webhooks</span>
-          <span class="tag">GitHub API</span>
-          <span class="tag">Trello API</span>
-        </div>
+      <div class="service">
+        <h3 data-i18n="svc2_name">API Integration &amp; Backends</h3>
+        <p data-i18n="svc2_desc">Connect any tools &mdash; Google Workspace, CRMs, payment gateways, Telegram, GitHub. REST, OAuth2, GraphQL. Python + FastAPI backends with error handling and monitoring included.</p>
+        <span class="service-price" data-i18n="svc2_price">$200 &ndash; $1,200</span>
       </div>
-
-      <div class="skill-category fade-in fade-in-delay-2">
-        <div class="skill-category-title">🧩 <span data-i18n="skill_cat_chrome">Chrome Extensions</span></div>
-        <div class="skill-tags">
-          <span class="tag">Manifest v3</span>
-          <span class="tag">Side Panel</span>
-          <span class="tag">Content Scripts</span>
-          <span class="tag">Background Workers</span>
-          <span class="tag">Storage API</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in fade-in-delay-3">
-        <div class="skill-category-title">📱 <span data-i18n="skill_cat_android">Android Native</span></div>
-        <div class="skill-tags">
-          <span class="tag">Kotlin</span>
-          <span class="tag">Jetpack Compose</span>
-          <span class="tag">Retrofit</span>
-          <span class="tag">Coroutines</span>
-          <span class="tag">ViewModel</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in">
-        <div class="skill-category-title">🗄️ <span data-i18n="skill_cat_db">Database &amp; Vector Memory</span></div>
-        <div class="skill-tags">
-          <span class="tag">Supabase</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">ChromaDB</span>
-          <span class="tag">SQLAlchemy</span>
-          <span class="tag">Vector Embeddings</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in fade-in-delay-1">
-        <div class="skill-category-title">☁️ <span data-i18n="skill_cat_infra">Infrastructure</span></div>
-        <div class="skill-tags">
-          <span class="tag">Cloudflare Tunnel</span>
-          <span class="tag">Render</span>
-          <span class="tag">NSSM</span>
-          <span class="tag">Docker</span>
-          <span class="tag">GitHub Pages</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
+      <div class="service">
+        <h3 data-i18n="svc3_name">Web Scraping &amp; Bots</h3>
+        <p data-i18n="svc3_desc">Anti-bot scraping with undetected-chromedriver and Playwright. Multi-platform monitoring with scheduled runs and structured output. Telegram and Discord bots with AI, webhooks, and inline keyboards.</p>
+        <span class="service-price" data-i18n="svc3_price">$150 &ndash; $600</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── PROJECTS ───────────────────────────────────────────────── -->
-<section id="projects">
-  <div class="container">
-    <p class="section-label" data-i18n="projects_label">// projects</p>
-    <h2 class="section-title" data-i18n="projects_title">What I've Built</h2>
-    <p class="section-desc" data-i18n="projects_desc">Real projects in production — not tutorials, not toy apps.</p>
-
-    <div class="projects-grid">
-
-      <!-- Jarvis -->
-      <div class="project-card featured fade-in">
-        <div class="project-visual mockup-jarvis">
-          <div class="project-mockup">
-            <div class="mockup-icon">🤖</div>
-            <div class="mono" style="color:var(--accent);font-size:0.8rem;">JARVIS v2.0</div>
-            <div class="mockup-lines">
-              <div class="mockup-line green"></div>
-              <div class="mockup-line blue"></div>
-              <div class="mockup-line muted"></div>
-              <div class="mockup-line green short"></div>
-            </div>
-            <div style="color:var(--muted);font-size:0.65rem;text-align:center;padding:0 1rem;">Android · Chrome · Telegram · Web</div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3 class="project-title" data-i18n="p1_title">Jarvis — Personal AI Assistant</h3>
-            <span class="project-status status-prod" data-i18n="status_prod">Production</span>
-          </div>
-          <p class="project-desc" data-i18n="p1_desc">
-            Full-stack AI assistant accessible via Android app, Chrome extension, Telegram bot and web interface. Features 3-layer AI fallback (Gemini → Groq → Ollama), Google Workspace integration, automatic server failover, and voice interaction.
-          </p>
-          <ul class="project-features">
-            <li data-i18n="p1_f1">3-layer AI fallback — never offline (Gemini → Groq → Ollama)</li>
-            <li data-i18n="p1_f2">Google Calendar, Gmail &amp; Drive integration via OAuth</li>
-            <li data-i18n="p1_f3">Telegram bot with real-time webhook</li>
-            <li data-i18n="p1_f4">Android app with automatic PC/Cloud failover</li>
-            <li data-i18n="p1_f5">Voice interaction — ElevenLabs TTS + WhatsApp-style button</li>
-            <li data-i18n="p1_f6">Vector memory — ChromaDB with 431+ conversations indexed</li>
-          </ul>
-          <div class="project-tech">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">FastAPI</span>
-            <span class="tech-tag">Gemini</span>
-            <span class="tech-tag">Groq</span>
-            <span class="tech-tag">Supabase</span>
-            <span class="tech-tag">Kotlin</span>
-            <span class="tech-tag">ChromaDB</span>
-            <span class="tech-tag">Telegram</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/felipeawolff-hue/jarvis-backend" target="_blank" class="project-link">
-              ⌥ GitHub
-            </a>
-            <a href="https://jarvis-backend-547t.onrender.com/health" target="_blank" class="project-link">
-              ↗ <span data-i18n="link_live">Live Demo</span>
-            </a>
-          </div>
-        </div>
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <h2 class="section-head" data-i18n="contact_title">Contact</h2>
+    <div class="contact-body">
+      <div class="contact-info">
+        <p data-i18n="contact_intro">Have a process that needs automating? Tell me what you're doing manually and I'll tell you if I can build a system for it.</p>
+        <ul class="contact-channels">
+          <li>
+            <span class="ch-label">Email</span>
+            <a href="mailto:felipe@tacianawolff.com.br">felipe@tacianawolff.com.br</a>
+          </li>
+          <li>
+            <span class="ch-label">GitHub</span>
+            <a href="https://github.com/felipeawolff-hue" target="_blank">felipeawolff-hue</a>
+          </li>
+          <li>
+            <span class="ch-label">Upwork</span>
+            <a href="https://www.upwork.com/freelancers/felipeawolff" target="_blank" data-i18n="contact_upwork">View profile</a>
+          </li>
+        </ul>
       </div>
-
-      <!-- Job Hunter -->
-      <div class="project-card fade-in">
-        <div class="project-visual mockup-jobhunter">
-          <div class="project-mockup">
-            <div class="mockup-icon">🎯</div>
-            <div class="mono" style="color:#4ade80;font-size:0.8rem;">JOB HUNTER</div>
-            <div class="mockup-lines">
-              <div class="mockup-line" style="background:#4ade80;width:80%;opacity:0.5;"></div>
-              <div class="mockup-line muted"></div>
-              <div class="mockup-line" style="background:#4ade80;width:55%;opacity:0.5;"></div>
-              <div class="mockup-line muted short"></div>
-            </div>
-            <div style="color:var(--muted);font-size:0.65rem;text-align:center;padding:0 1rem;">Upwork · Freelancer · Workana · LinkedIn · +3</div>
-          </div>
+      <form class="contact-form" action="https://formspree.io/f/xwpkpjrl" method="POST">
+        <div class="field">
+          <label for="name" data-i18n="form_name">Name</label>
+          <input type="text" id="name" name="name" required>
         </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3 class="project-title" data-i18n="p2_title">Job Hunter — Freelance Monitor</h3>
-            <span class="project-status status-prod" data-i18n="status_prod">Production</span>
-          </div>
-          <p class="project-desc" data-i18n="p2_desc">
-            Automated multi-platform job monitor scanning 7 freelance platforms with anti-bot scraping and instant Telegram notifications for new matching opportunities.
-          </p>
-          <ul class="project-features">
-            <li data-i18n="p2_f1">7 platforms: Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, Fiverr</li>
-            <li data-i18n="p2_f2">undetected-chromedriver with anti-bot bypass per platform</li>
-            <li data-i18n="p2_f3">Configurable search profiles with APScheduler</li>
-            <li data-i18n="p2_f4">Instant Telegram notifications + deduplication via hash</li>
-            <li data-i18n="p2_f5">History in Supabase — never see the same job twice</li>
-          </ul>
-          <div class="project-tech">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">undetected-chromedriver</span>
-            <span class="tech-tag">FastAPI</span>
-            <span class="tech-tag">Supabase</span>
-            <span class="tech-tag">Telegram</span>
-            <span class="tech-tag">APScheduler</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/felipeawolff-hue/jarvis-backend" target="_blank" class="project-link">⌥ GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cash Flow -->
-      <div class="project-card fade-in">
-        <div class="project-visual mockup-finance">
-          <div class="project-mockup">
-            <div class="mockup-icon">💰</div>
-            <div class="mono" style="color:var(--accent2);font-size:0.8rem;">CASH FLOW AI</div>
-            <div class="mockup-lines">
-              <div class="mockup-line blue"></div>
-              <div class="mockup-line green short"></div>
-              <div class="mockup-line muted"></div>
-              <div class="mockup-line blue" style="width:60%"></div>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3 class="project-title" data-i18n="p3_title">Cash Flow Manager</h3>
-            <span class="project-status status-working" data-i18n="status_working">Working</span>
-          </div>
-          <p class="project-desc" data-i18n="p3_desc">
-            AI-powered personal finance tracker with recurring transactions, Google Sheets sync, and Gemini AI function calling for natural language budget queries.
-          </p>
-          <ul class="project-features">
-            <li data-i18n="p3_f1">Weekly / biweekly / monthly views with projections</li>
-            <li data-i18n="p3_f2">Checkbox for paid expenses with auto-updated totals</li>
-            <li data-i18n="p3_f3">Color-coded financial health indicators</li>
-            <li data-i18n="p3_f4">Google Sheets sync via Apps Script + AI natural language queries</li>
-          </ul>
-          <div class="project-tech">
-            <span class="tech-tag">HTML/JS</span>
-            <span class="tech-tag">Supabase</span>
-            <span class="tech-tag">Gemini AI</span>
-            <span class="tech-tag">Google Sheets API</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/felipeawolff" target="_blank" class="project-link">⌥ GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- NinjaTrader -->
-      <div class="project-card fade-in">
-        <div class="project-visual mockup-ninja">
-          <div class="project-mockup">
-            <div class="mockup-icon">📈</div>
-            <div class="mono" style="color:#ff6b6b;font-size:0.8rem;">NINJATRADER ADDONS</div>
-            <div class="mockup-lines">
-              <div class="mockup-line" style="background:#ff6b6b;width:75%;opacity:0.5;"></div>
-              <div class="mockup-line muted"></div>
-              <div class="mockup-line" style="background:#ff6b6b;width:45%;opacity:0.5;"></div>
-              <div class="mockup-line muted short"></div>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3 class="project-title" data-i18n="p4_title">NinjaTrader Custom Indicators (C#)</h3>
-            <span class="project-status status-working" data-i18n="status_working">Working</span>
-          </div>
-          <p class="project-desc" data-i18n="p4_desc">
-            Custom C# indicators for NinjaTrader 8: automated region management via CSV export/import and Low Volume Node detection from Volume Profile data for precise trade entries.
-          </p>
-          <ul class="project-features">
-            <li data-i18n="p4_f1">ExportYRegions / ImportYRegions — CSV-based region management</li>
-            <li data-i18n="p4_f2">AutoLVN — automatic Low Volume Node detection</li>
-            <li data-i18n="p4_f3">Compatible with ProVolumeProfileTickByTick</li>
-          </ul>
-          <div class="project-tech">
-            <span class="tech-tag">C#</span>
-            <span class="tech-tag">NinjaTrader API</span>
-            <span class="tech-tag">Volume Profile</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/felipeawolff" target="_blank" class="project-link">⌥ GitHub</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── SERVICES ───────────────────────────────────────────────── -->
-<section id="services">
-  <div class="container">
-    <p class="section-label" data-i18n="services_label">// what I offer</p>
-    <h2 class="section-title" data-i18n="services_title">Services</h2>
-    <p class="section-desc" data-i18n="services_desc">I don't just write code — I build systems that work autonomously, save time, and scale.</p>
-
-    <div class="services-grid">
-
-      <div class="service-card fade-in">
-        <div class="service-icon">🤖</div>
-        <h3 class="service-title" data-i18n="svc1_title">Custom AI Assistants</h3>
-        <p class="service-desc" data-i18n="svc1_desc">Full AI assistants with multi-layer fallback (Gemini → Groq → Ollama), memory systems, tool calling, and multi-platform access (web, Android, Telegram, Chrome extension).</p>
-        <span class="service-price" data-i18n="svc1_price">$500 – $2,000</span>
-      </div>
-
-      <div class="service-card fade-in fade-in-delay-1">
-        <div class="service-icon">⚡</div>
-        <h3 class="service-title" data-i18n="svc2_title">AI Automation Engineer</h3>
-        <p class="service-desc" data-i18n="svc2_desc">End-to-end automation pipelines that connect AI models to your existing tools and data. From idea to production — Supabase, scheduled tasks, notifications, zero maintenance.</p>
-        <span class="service-price" data-i18n="svc2_price">$300 – $1,500</span>
-      </div>
-
-      <div class="service-card fade-in fade-in-delay-2">
-        <div class="service-icon">🔌</div>
-        <h3 class="service-title" data-i18n="svc3_title">API Integration Specialist</h3>
-        <p class="service-desc" data-i18n="svc3_desc">Connect any tools — Google Workspace, CRMs, payment gateways, Telegram, GitHub, Trello and more. REST, OAuth2, GraphQL. Full error handling and monitoring included.</p>
-        <span class="service-price" data-i18n="svc3_price">$200 – $800</span>
-      </div>
-
-      <div class="service-card fade-in fade-in-delay-3">
-        <div class="service-icon">🕷️</div>
-        <h3 class="service-title" data-i18n="svc4_title">Web Scraping Expert</h3>
-        <p class="service-desc" data-i18n="svc4_desc">Anti-bot scraping with undetected-chromedriver and Playwright. Multi-platform, scheduled, structured output to databases or APIs. Handles CAPTCHAs, dynamic pages, pagination.</p>
-        <span class="service-price" data-i18n="svc4_price">$150 – $500</span>
-      </div>
-
-      <div class="service-card fade-in">
-        <div class="service-icon">✈️</div>
-        <h3 class="service-title" data-i18n="svc5_title">Bot Development (Telegram / Discord)</h3>
-        <p class="service-desc" data-i18n="svc5_desc">AI-powered Telegram and Discord bots with webhook, tool calling, inline keyboards, and scheduled notifications. Customer support, alerts, command interfaces — deployed and maintained.</p>
-        <span class="service-price" data-i18n="svc5_price">$200 – $600</span>
-      </div>
-
-      <div class="service-card fade-in fade-in-delay-1">
-        <div class="service-icon">📊</div>
-        <h3 class="service-title" data-i18n="svc6_title">Python + FastAPI Backend</h3>
-        <p class="service-desc" data-i18n="svc6_desc">Production-ready FastAPI backends with Supabase/PostgreSQL, authentication, cloud deployment on Render or VPS, and Cloudflare Tunnel for hybrid PC/cloud architecture.</p>
-        <span class="service-price" data-i18n="svc6_price">$300 – $1,200</span>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
-<section id="testimonials">
-  <div class="container">
-    <p class="section-label" data-i18n="test_label">// testimonials</p>
-    <h2 class="section-title" data-i18n="test_title">What Clients Say</h2>
-
-    <div class="testimonials-placeholder fade-in">
-      <div class="icon">⭐</div>
-      <p data-i18n="test_placeholder">First client projects coming soon. Building a track record — starting with results that speak for themselves.</p>
-      <a href="#contact" class="btn btn-secondary" style="display:inline-flex;">
-        <span data-i18n="test_cta">Be my first client</span> <span>→</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ────────────────────────────────────────────────── -->
-<section id="contact">
-  <div class="container">
-    <p class="section-label" data-i18n="contact_label">// contact</p>
-    <h2 class="section-title" data-i18n="contact_title">Let's Build Something</h2>
-    <p class="section-desc" data-i18n="contact_desc">Have a repetitive process that needs automating? Let's talk.</p>
-
-    <div class="contact-grid">
-      <div>
-        <div class="contact-links">
-          <a href="mailto:felipeawolff@gmail.com" class="contact-link">
-            <div class="contact-link-icon">✉️</div>
-            <div class="contact-link-text">
-              <span class="contact-link-label">Email</span>
-              <span class="contact-link-value">felipeawolff@gmail.com</span>
-            </div>
-          </a>
-          <a href="https://github.com/felipeawolff" target="_blank" class="contact-link">
-            <div class="contact-link-icon">⌥</div>
-            <div class="contact-link-text">
-              <span class="contact-link-label">GitHub</span>
-              <span class="contact-link-value">github.com/felipeawolff</span>
-            </div>
-          </a>
-          <a href="https://www.upwork.com/freelancers/felipeawolff" target="_blank" class="contact-link">
-            <div class="contact-link-icon">⚡</div>
-            <div class="contact-link-text">
-              <span class="contact-link-label">Upwork</span>
-              <span class="contact-link-value">Felipe Wolff on Upwork</span>
-            </div>
-          </a>
-        </div>
-
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--accent);margin-bottom:0.5rem;">// availability</div>
-          <p style="font-size:0.85rem;color:var(--muted);" data-i18n="contact_avail">Available for new projects. Response within 24h. Remote work only.</p>
-        </div>
-      </div>
-
-      <form class="contact-form" action="https://formspree.io/f/mnjoqyzr" method="POST">
-        <div class="form-group">
-          <label for="name" data-i18n="form_name">Your name</label>
-          <input type="text" id="name" name="name" required placeholder="John Smith" />
-        </div>
-        <div class="form-group">
+        <div class="field">
           <label for="email" data-i18n="form_email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="john@company.com" />
+          <input type="email" id="email" name="email" required>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label for="service" data-i18n="form_service">Service</label>
           <select id="service" name="service">
-            <option value="" data-i18n="form_service_opt0">Select a service...</option>
-            <option value="ai" data-i18n="form_service_opt1">AI Automation</option>
-            <option value="api" data-i18n="form_service_opt2">API Integration</option>
-            <option value="scraping" data-i18n="form_service_opt3">Web Scraping</option>
-            <option value="bot" data-i18n="form_service_opt4">Bot Development</option>
-            <option value="workflow" data-i18n="form_service_opt5">Workflow Automation</option>
-            <option value="backend" data-i18n="form_service_opt6">Backend Development</option>
-            <option value="other" data-i18n="form_service_opt7">Other</option>
+            <option value="" data-i18n="form_opt0">Select...</option>
+            <option value="ai" data-i18n="form_opt1">AI Automation</option>
+            <option value="api" data-i18n="form_opt2">API Integration</option>
+            <option value="scraping" data-i18n="form_opt3">Web Scraping</option>
+            <option value="bot" data-i18n="form_opt4">Bot Development</option>
+            <option value="backend" data-i18n="form_opt5">Backend Development</option>
+            <option value="other" data-i18n="form_opt6">Other</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="message" data-i18n="form_message">Tell me about your project</label>
-          <textarea id="message" name="message" required placeholder="Describe what you need automated..."></textarea>
+        <div class="field">
+          <label for="message" data-i18n="form_message">What do you need automated?</label>
+          <textarea id="message" name="message" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-          <span>→</span> <span data-i18n="form_submit">Send Message</span>
-        </button>
+        <button type="submit" class="form-submit" data-i18n="form_send">Send message</button>
       </form>
     </div>
   </div>
 </section>
 
-<!-- ── FOOTER ─────────────────────────────────────────────────── -->
-<footer>
-  <div class="footer-content">
-    <div class="footer-logo">fw.dev</div>
-    <p class="footer-copy" data-i18n="footer_copy">© 2026 Felipe Wolff · São Paulo, Brazil</p>
-    <div class="footer-links">
-      <a href="https://github.com/felipeawolff" target="_blank">GitHub</a>
-      <a href="mailto:felipeawolff@gmail.com">Email</a>
-      <a href="https://www.upwork.com/freelancers/felipeawolff" target="_blank">Upwork</a>
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>&copy; 2026 Felipe Wolff</span>
+      <div class="footer-links">
+        <a href="https://github.com/felipeawolff-hue" target="_blank">GitHub</a>
+        <a href="mailto:felipe@tacianawolff.com.br">Email</a>
+        <a href="https://www.upwork.com/freelancers/felipeawolff" target="_blank">Upwork</a>
+      </div>
     </div>
   </div>
 </footer>
 
-<!-- ── SCRIPTS ────────────────────────────────────────────────── -->
 <script>
-/* ── Translations ───────────────────────────────────────────── */
 const i18n = {
   en: {
-    nav_about:       "About",
-    nav_skills:      "Skills",
-    nav_projects:    "Projects",
-    nav_services:    "Services",
-    nav_contact:     "Contact",
-
-    hero_badge:      "Available for freelance",
-    hero_role:       "Automation & AI Solutions Developer",
-    hero_tagline_pre:  '"I build ',
-    hero_tagline_em:   'digital employees',
-    hero_tagline_post: ' — AI-powered automations that work 24/7 so you don\'t have to."',
-    hero_video:      "Presentation video coming soon (HeyGen AI Avatar)",
-    cta_hire:        "Hire me on Upwork",
-    cta_projects:    "View Projects",
-
-    about_label:  "// about me",
-    about_title:  "Building automations\nthat actually work",
-    about_p1:     'Automation developer specializing in <strong>AI-powered solutions</strong>. I build intelligent assistants, API integrations, and workflow automations using Python, FastAPI, and modern AI models.',
-    about_p2:     'From personal AI assistants to enterprise-grade automation pipelines — I turn <strong>repetitive tasks into autonomous systems</strong> that save real time and real money.',
-    about_p3:     'Based in <strong>São Paulo, Brazil</strong> · Available for remote freelance work globally.',
-    stat_projects:    "Projects in production",
-    stat_memory:      "Conversations indexed in AI memory",
-    stat_ai:          "AI layers (never offline)",
-    stat_integrations:"API integrations built",
-    avatar_title:  "Automation & AI Developer · São Paulo, BR",
-
-    skills_label: "// tech stack",
-    skills_title: "Tools & Technologies",
-    skills_desc:  "The technologies I use to build automation solutions and AI-powered systems.",
-    skill_cat_ai_auto: "AI Automation & Workflow",
-    skill_cat_backend: "Python + FastAPI",
-    skill_cat_gws:     "Google Workspace",
-    skill_cat_tg:      "Telegram Bot Development",
-    skill_cat_scraping:"Web Scraping",
-    skill_cat_api:     "API Integration",
-    skill_cat_chrome:  "Chrome Extensions",
-    skill_cat_android: "Android Native",
-    skill_cat_db:      "Database & Vector Memory",
-    skill_cat_infra:   "Infrastructure",
-
-    projects_label: "// projects",
-    projects_title: "What I've Built",
-    projects_desc:  "Real projects in production — not tutorials, not toy apps.",
-
-    p1_title: "Jarvis — Personal AI Assistant",
-    p1_desc:  "Iron Man-style personal AI assistant with 3-layer fallback (Gemini→Groq→Ollama), 10+ integrations, 431+ conversations indexed, accessible via Android app, Chrome extension, Telegram bot and web interface.",
-    p1_f1: "3-layer AI fallback — never offline (Gemini → Groq → Ollama)",
-    p1_f2: "10+ integrations: Google Workspace, Telegram, GitHub, Trello, Drive",
-    p1_f3: "Android app + Chrome extension with automatic PC/Cloud failover",
-    p1_f4: "Telegram bot with real-time webhook and tool calling",
-    p1_f5: "Voice interaction — cloned voice (OpenVoice v2) + WhatsApp-style button",
-    p1_f6: "Vector memory — ChromaDB with 431+ conversations indexed",
-
-    p2_title: "Job Hunter — Freelance Monitor",
-    p2_desc:  "Automated multi-platform job monitor scanning 7 freelance platforms with anti-bot scraping and instant Telegram notifications for new matching opportunities.",
-    p2_f1: "7 platforms: Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, Fiverr",
-    p2_f2: "undetected-chromedriver with anti-bot bypass per platform",
-    p2_f3: "Configurable search profiles with APScheduler",
-    p2_f4: "Instant Telegram notifications + deduplication via hash",
-    p2_f5: "History in Supabase — never see the same job twice",
-
-    p3_title: "Cash Flow Manager",
-    p3_desc:  "AI-powered personal finance tracker with recurring transactions, Google Sheets sync, and Gemini AI function calling for natural language budget queries.",
-    p3_f1: "Weekly / biweekly / monthly views with projections",
-    p3_f2: "Checkbox for paid expenses with auto-updated totals",
-    p3_f3: "Color-coded financial health indicators",
-    p3_f4: "Google Sheets sync via Apps Script + AI natural language queries",
-
-    p4_title: "NinjaTrader Custom Indicators (C#)",
-    p4_desc:  "Custom C# indicators for NinjaTrader 8: automated region management via CSV export/import and Low Volume Node detection from Volume Profile data for precise trade entries.",
-    p4_f1: "ExportYRegions / ImportYRegions — CSV-based region management",
-    p4_f2: "AutoLVN — automatic Low Volume Node detection",
-    p4_f3: "Compatible with ProVolumeProfileTickByTick",
-
-    status_prod:    "Production",
-    status_working: "Working",
-    status_built:   "Built",
-    link_live:      "Live Demo",
-
-    services_label: "// what I offer",
-    services_title: "Services",
-    services_desc:  "I don't just write code — I build systems that work autonomously, save time, and scale.",
-
-    svc1_title: "Custom AI Assistants",
-    svc1_desc:  "Full AI assistants with multi-layer fallback (Gemini → Groq → Ollama), memory systems, tool calling, and multi-platform access (web, Android, Telegram, Chrome extension).",
-    svc1_price: "$500 – $2,000",
-
-    svc2_title: "AI Automation Engineer",
-    svc2_desc:  "End-to-end automation pipelines that connect AI models to your existing tools and data. From idea to production — Supabase, scheduled tasks, notifications, zero maintenance.",
-    svc2_price: "$300 – $1,500",
-
-    svc3_title: "API Integration Specialist",
-    svc3_desc:  "Connect any tools — Google Workspace, CRMs, payment gateways, Telegram, GitHub, Trello and more. REST, OAuth2, GraphQL. Full error handling and monitoring included.",
-    svc3_price: "$200 – $800",
-
-    svc4_title: "Web Scraping Expert",
-    svc4_desc:  "Anti-bot scraping with undetected-chromedriver and Playwright. Multi-platform, scheduled, structured output to databases or APIs. Handles CAPTCHAs, dynamic pages, pagination.",
-    svc4_price: "$150 – $500",
-
-    svc5_title: "Bot Development (Telegram / Discord)",
-    svc5_desc:  "AI-powered Telegram and Discord bots with webhook, tool calling, inline keyboards, and scheduled notifications. Customer support, alerts, command interfaces — deployed and maintained.",
-    svc5_price: "$200 – $600",
-
-    svc6_title: "Python + FastAPI Backend",
-    svc6_desc:  "Production-ready FastAPI backends with Supabase/PostgreSQL, authentication, cloud deployment on Render or VPS, and Cloudflare Tunnel for hybrid PC/cloud architecture.",
-    svc6_price: "$300 – $1,200",
-
-    test_label:       "// testimonials",
-    test_title:       "What Clients Say",
-    test_placeholder: "First client projects coming soon. Building a track record — starting with results that speak for themselves.",
-    test_cta:         "Be my first client",
-
-    contact_label: "// contact",
-    contact_title: "Let's Build Something",
-    contact_desc:  "Have a repetitive process that needs automating? Let's talk.",
-    contact_avail: "Available for new projects. Response within 24h. Remote work only.",
-    form_name:     "Your name",
-    form_email:    "Email",
-    form_service:  "Service",
-    form_service_opt0: "Select a service...",
-    form_service_opt1: "AI Automation",
-    form_service_opt2: "API Integration",
-    form_service_opt3: "Web Scraping",
-    form_service_opt4: "Bot Development",
-    form_service_opt5: "Workflow Automation",
-    form_service_opt6: "Backend Development",
-    form_service_opt7: "Other",
-    form_message:  "Tell me about your project",
-    form_submit:   "Send Message",
-
-    footer_copy: "© 2026 Felipe Wolff · São Paulo, Brazil",
+    nav_about: "About", nav_work: "Work", nav_services: "Services", nav_contact: "Contact",
+    hero_title: "I build systems that run without you.",
+    hero_sub: "Automation engineer based in São Paulo. Python, AI, APIs — everything that makes manual work disappear.",
+    hero_cta: "Hire me on Upwork",
+    hero_avail: "Available for freelance",
+    about_title: "About",
+    about_p1: "I specialize in turning repetitive processes into autonomous systems. If a task requires a person to log in, check something, copy data, or send a message on a schedule — I build the system that does it instead.",
+    about_p2: "My work sits at the intersection of backend engineering and AI: Python and FastAPI for the infrastructure, language models for the intelligence, and APIs to connect everything together. The result is software that works around the clock without supervision.",
+    about_p3: "Four products shipped and in production. Two apps deployed across web and Android from a single codebase. Over ten API integrations built and maintained. Based in São Paulo, working remotely with clients worldwide.",
+    about_facts: "São Paulo, Brazil\nRemote · Full availability",
+    work_title: "Work", work_intro: "Finished products in production. No prototypes, no tutorials.",
+    p1_name: "CashFlow", p1_status: "Production", p1_type: "Personal finance app · Web + Android",
+    p1_desc: "Complete personal finance system with seven modules: dashboard, transactions, the 6-Jar allocation method, the Dabasir debt elimination plan, a 30-day financial challenge, side income tracking, and full data management. Runs as a web app and an Android APK built from the same HTML codebase via Capacitor 8. All data stays on-device; Google Drive backup through OAuth gives the user full ownership. Zero server costs.",
+    p1_h1: "Single HTML file wrapped in Capacitor 8 — one codebase, two platforms",
+    p1_h2: "Google Drive backup via OAuth (drive.file scope) — user owns their data",
+    p1_h3: "Carry-over logic: unpaid expenses accumulate across months automatically",
+    p1_link: "app.tacianawolff.com.br",
+    p2_name: "Daily Tracker", p2_status: "Production", p2_type: "Habit & health tracking · Android + Web",
+    p2_desc: "Daily consistency tracker with streaks, deployed as a native Android app (Kotlin WebView) and a web app. Triple persistence: localStorage for speed, Google Drive for portability, Supabase for real-time sync. Google Sign-In with JWT decode and persistent sessions. No npm, no Capacitor — pure Kotlin wrapping a web interface for native Android performance.",
+    p2_link: "tracker.tacianawolff.com.br",
+    p3_name: "Job Hunter", p3_status: "Production", p3_type: "Multi-platform freelance job monitor",
+    p3_desc: "Automated scanner that monitors seven freelance platforms — Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, and Fiverr — for matching opportunities. Uses undetected-chromedriver with per-platform anti-bot bypass, configurable search profiles via APScheduler, and instant Telegram notifications. Deduplication through Supabase prevents duplicate alerts.",
+    p4_name: "Volume Profile", p4_status: "Production", p4_type: "NinjaTrader 8 custom indicator · C#",
+    p4_desc: "Custom tick-by-tick Volume Profile indicator for NinjaTrader 8 with session data tracking, buy/sell volume separation, and Value Area calculation. Includes region export/import via CSV for persistent analysis across sessions. Built as the foundation for advanced market structure tools.",
+    svc_title: "Services", svc_intro: "What I build for clients. Scope and price depend on complexity.",
+    svc1_name: "AI Assistants & Automation",
+    svc1_desc: "End-to-end automation pipelines connecting AI models to your existing tools. Custom assistants with multi-layer fallback, memory, tool calling, and multi-platform access. From idea to production.",
+    svc1_price: "$300 – $2,000",
+    svc2_name: "API Integration & Backends",
+    svc2_desc: "Connect any tools — Google Workspace, CRMs, payment gateways, Telegram, GitHub. REST, OAuth2, GraphQL. Python + FastAPI backends with error handling and monitoring included.",
+    svc2_price: "$200 – $1,200",
+    svc3_name: "Web Scraping & Bots",
+    svc3_desc: "Anti-bot scraping with undetected-chromedriver and Playwright. Multi-platform monitoring with scheduled runs and structured output. Telegram and Discord bots with AI, webhooks, and inline keyboards.",
+    svc3_price: "$150 – $600",
+    contact_title: "Contact",
+    contact_intro: "Have a process that needs automating? Tell me what you're doing manually and I'll tell you if I can build a system for it.",
+    contact_upwork: "View profile",
+    form_name: "Name", form_email: "Email", form_service: "Service",
+    form_opt0: "Select...", form_opt1: "AI Automation", form_opt2: "API Integration",
+    form_opt3: "Web Scraping", form_opt4: "Bot Development", form_opt5: "Backend Development", form_opt6: "Other",
+    form_message: "What do you need automated?", form_send: "Send message"
   },
-
   es: {
-    nav_about:    "Sobre mí",
-    nav_skills:   "Habilidades",
-    nav_projects: "Proyectos",
-    nav_services: "Servicios",
-    nav_contact:  "Contacto",
-
-    hero_badge:      "Disponible para freelance",
-    hero_role:       "Desarrollador de Automatización e IA",
-    hero_tagline_pre:  '"Construyo ',
-    hero_tagline_em:   'empleados digitales',
-    hero_tagline_post: ' — automatizaciones con IA que trabajan 24/7 para que usted no tenga que hacerlo."',
-    hero_video:      "Vídeo de presentación próximamente (HeyGen AI Avatar)",
-    cta_hire:        "Contratarme en Upwork",
-    cta_projects:    "Ver Proyectos",
-
-    about_label:  "// sobre mí",
-    about_title:  "Construyendo automatizaciones\nque realmente funcionan",
-    about_p1:     'Desarrollador de automatización especializado en <strong>soluciones con IA</strong>. Construyo asistentes inteligentes, integraciones de API y automatizaciones de flujo de trabajo usando Python, FastAPI y modelos de IA modernos.',
-    about_p2:     'Desde asistentes personales de IA hasta pipelines de automatización empresarial — convierto <strong>tareas repetitivas en sistemas autónomos</strong> que ahorran tiempo y dinero real.',
-    about_p3:     'Basado en <strong>São Paulo, Brasil</strong> · Disponible para trabajo freelance remoto globalmente.',
-    stat_projects:    "Proyectos en producción",
-    stat_memory:      "Conversaciones indexadas en memoria IA",
-    stat_ai:          "Capas de IA (nunca offline)",
-    stat_integrations:"Integraciones de API construidas",
-    avatar_title:  "Desarrollador de Automatización e IA · São Paulo, BR",
-
-    skills_label: "// stack técnico",
-    skills_title: "Herramientas y Tecnologías",
-    skills_desc:  "Las tecnologías que utilizo para construir soluciones de automatización y sistemas con IA.",
-    skill_cat_ai_auto: "IA Automation & Workflow",
-    skill_cat_backend: "Python + FastAPI",
-    skill_cat_gws:     "Google Workspace",
-    skill_cat_tg:      "Desarrollo de Bots Telegram",
-    skill_cat_scraping:"Web Scraping",
-    skill_cat_api:     "Integración de API",
-    skill_cat_chrome:  "Extensiones Chrome",
-    skill_cat_android: "Android Nativo",
-    skill_cat_db:      "Base de Datos & Memoria Vectorial",
-    skill_cat_infra:   "Infraestructura",
-
-    projects_label: "// proyectos",
-    projects_title: "Lo que he Construido",
-    projects_desc:  "Proyectos reales en producción — no tutoriales, no aplicaciones de juguete.",
-
-    p1_title: "Jarvis — Asistente Personal de IA",
-    p1_desc:  "Asistente personal estilo Iron Man con fallback de 3 capas (Gemini→Groq→Ollama), 10+ integraciones, 431+ conversaciones indexadas, accesible via app Android, extensión Chrome, bot Telegram e interfaz web.",
-    p1_f1: "3 capas de IA — nunca offline (Gemini → Groq → Ollama)",
-    p1_f2: "10+ integraciones: Google Workspace, Telegram, GitHub, Trello, Drive",
-    p1_f3: "App Android + extensión Chrome con failover automático PC/Nube",
-    p1_f4: "Bot de Telegram con webhook en tiempo real y tool calling",
-    p1_f5: "Interacción por voz — voz clonada (OpenVoice v2) + botón estilo WhatsApp",
-    p1_f6: "Memoria vectorial — ChromaDB con 431+ conversaciones indexadas",
-
-    p2_title: "Job Hunter — Monitor Freelance",
-    p2_desc:  "Monitor automatizado multi-plataforma que escanea 7 plataformas freelance con scraping anti-bot y notificaciones instantáneas por Telegram para nuevas oportunidades.",
-    p2_f1: "7 plataformas: Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, Fiverr",
-    p2_f2: "undetected-chromedriver con bypass anti-bot por plataforma",
-    p2_f3: "Perfiles de búsqueda configurables con APScheduler",
-    p2_f4: "Notificaciones Telegram instantáneas + deduplicación via hash",
-    p2_f5: "Historial en Supabase — nunca vea el mismo trabajo dos veces",
-
-    p3_title: "Cash Flow Manager",
-    p3_desc:  "Rastreador de finanzas personales con IA, transacciones recurrentes, sincronización con Google Sheets y function calling de Gemini AI para consultas en lenguaje natural.",
-    p3_f1: "Vistas semanales / quincenales / mensuales con proyecciones",
-    p3_f2: "Casillas de verificación para gastos pagados con totales actualizados",
-    p3_f3: "Indicadores de salud financiera codificados por colores",
-    p3_f4: "Sincronización con Google Sheets + consultas IA en lenguaje natural",
-
-    p4_title: "Indicadores Personalizados NinjaTrader (C#)",
-    p4_desc:  "Indicadores C# para NinjaTrader 8: gestión automatizada de regiones via CSV y detección de Low Volume Nodes desde datos de Volume Profile para entradas precisas.",
-    p4_f1: "ExportYRegions / ImportYRegions — gestión de regiones via CSV",
-    p4_f2: "AutoLVN — detección automática de Low Volume Nodes",
-    p4_f3: "Compatible con ProVolumeProfileTickByTick",
-
-    status_prod:    "Producción",
-    status_working: "Funcionando",
-    status_built:   "Construido",
-    link_live:      "Demo en vivo",
-
-    services_label: "// lo que ofrezco",
-    services_title: "Servicios",
-    services_desc:  "No solo escribo código — construyo sistemas que funcionan de manera autónoma, ahorran tiempo y escalan.",
-
-    svc1_title: "Asistentes IA Personalizados",
-    svc1_desc:  "Asistentes IA completos con fallback multi-capa (Gemini → Groq → Ollama), sistemas de memoria, tool calling y acceso multiplataforma (web, Android, Telegram, Chrome extension).",
-    svc1_price: "$500 – $2,000",
-
-    svc2_title: "Ingeniero de Automatización IA",
-    svc2_desc:  "Pipelines de automatización end-to-end que conectan modelos de IA a sus herramientas y datos. De la idea a producción — Supabase, tareas programadas, notificaciones, cero mantenimiento.",
-    svc2_price: "$300 – $1,500",
-
-    svc3_title: "Especialista en Integración de API",
-    svc3_desc:  "Conecte cualquier herramienta — Google Workspace, CRMs, pasarelas de pago, Telegram, GitHub, Trello y más. REST, OAuth2, GraphQL. Manejo de errores y monitoreo incluidos.",
-    svc3_price: "$200 – $800",
-
-    svc4_title: "Experto en Web Scraping",
-    svc4_desc:  "Scraping anti-bot con undetected-chromedriver y Playwright. Multi-plataforma, programado, salida estructurada a bases de datos o APIs. Maneja CAPTCHAs, páginas dinámicas y paginación.",
-    svc4_price: "$150 – $500",
-
-    svc5_title: "Desarrollo de Bots (Telegram / Discord)",
-    svc5_desc:  "Bots de Telegram y Discord con IA, webhook, tool calling, teclados inline y notificaciones programadas. Soporte al cliente, alertas, interfaces de comandos — desplegados y mantenidos.",
-    svc5_price: "$200 – $600",
-
-    svc6_title: "Backend Python + FastAPI",
-    svc6_desc:  "Backends FastAPI listos para producción con Supabase/PostgreSQL, autenticación, despliegue en Render o VPS, y Cloudflare Tunnel para arquitectura híbrida PC/nube.",
-    svc6_price: "$300 – $1,200",
-
-    test_label:       "// testimonios",
-    test_title:       "Lo que dicen los clientes",
-    test_placeholder: "Primeros proyectos de clientes próximamente. Construyendo un historial — empezando con resultados que hablan por sí mismos.",
-    test_cta:         "Sé mi primer cliente",
-
-    contact_label: "// contacto",
-    contact_title: "Construyamos algo juntos",
-    contact_desc:  "¿Tiene un proceso repetitivo que necesita automatizar? Hablemos.",
-    contact_avail: "Disponible para nuevos proyectos. Respuesta en 24h. Solo trabajo remoto.",
-    form_name:     "Su nombre",
-    form_email:    "Email",
-    form_service:  "Servicio",
-    form_service_opt0: "Seleccione un servicio...",
-    form_service_opt1: "Automatización con IA",
-    form_service_opt2: "Integración de API",
-    form_service_opt3: "Web Scraping",
-    form_service_opt4: "Desarrollo de Bot",
-    form_service_opt5: "Automatización de Flujos",
-    form_service_opt6: "Desarrollo Backend",
-    form_service_opt7: "Otro",
-    form_message:  "Cuénteme sobre su proyecto",
-    form_submit:   "Enviar Mensaje",
-
-    footer_copy: "© 2026 Felipe Wolff · São Paulo, Brasil",
+    nav_about: "Sobre mí", nav_work: "Proyectos", nav_services: "Servicios", nav_contact: "Contacto",
+    hero_title: "Construyo sistemas que funcionan sin ti.",
+    hero_sub: "Ingeniero de automatización en São Paulo. Python, IA, APIs — todo lo que hace desaparecer el trabajo manual.",
+    hero_cta: "Contrátame en Upwork",
+    hero_avail: "Disponible para freelance",
+    about_title: "Sobre mí",
+    about_p1: "Me especializo en transformar procesos repetitivos en sistemas autónomos. Si una tarea requiere que alguien inicie sesión, verifique algo, copie datos o envíe un mensaje según un horario — construyo el sistema que lo hace en su lugar.",
+    about_p2: "Mi trabajo está en la intersección de la ingeniería backend y la IA: Python y FastAPI para la infraestructura, modelos de lenguaje para la inteligencia, y APIs para conectar todo. El resultado es software que funciona las 24 horas sin supervisión.",
+    about_p3: "Cuatro productos terminados y en producción. Dos apps desplegadas en web y Android desde un solo código. Más de diez integraciones de API construidas y mantenidas. Basado en São Paulo, trabajando remotamente con clientes en todo el mundo.",
+    about_facts: "São Paulo, Brasil\nRemoto · Disponibilidad total",
+    work_title: "Proyectos", work_intro: "Productos terminados en producción. Sin prototipos, sin tutoriales.",
+    p1_name: "CashFlow", p1_status: "Producción", p1_type: "App de finanzas personales · Web + Android",
+    p1_desc: "Sistema completo de finanzas personales con siete módulos: dashboard, transacciones, método de asignación 6-Jar, plan de eliminación de deudas Dabasir, desafío financiero de 30 días, seguimiento de ingresos extras y gestión completa de datos. Funciona como app web y APK Android construido desde el mismo código HTML via Capacitor 8. Todos los datos en el dispositivo; backup en Google Drive via OAuth. Cero costos de servidor.",
+    p1_h1: "Un solo archivo HTML en Capacitor 8 — un código, dos plataformas",
+    p1_h2: "Backup en Google Drive via OAuth (scope drive.file) — el usuario es dueño de sus datos",
+    p1_h3: "Lógica de arrastre: gastos impagos se acumulan automáticamente entre meses",
+    p1_link: "app.tacianawolff.com.br",
+    p2_name: "Tracker Diario", p2_status: "Producción", p2_type: "Seguimiento de hábitos y salud · Android + Web",
+    p2_desc: "Rastreador diario de consistencia con rachas, desplegado como app nativa Android (Kotlin WebView) y app web. Triple persistencia: localStorage, Google Drive y Supabase en tiempo real. Google Sign-In con decodificación JWT y sesiones persistentes. Sin npm, sin Capacitor — Kotlin puro envolviendo una interfaz web.",
+    p2_link: "tracker.tacianawolff.com.br",
+    p3_name: "Job Hunter", p3_status: "Producción", p3_type: "Monitor de trabajos freelance multi-plataforma",
+    p3_desc: "Escáner automatizado que monitorea siete plataformas freelance — Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed y Fiverr. Usa undetected-chromedriver con bypass anti-bot por plataforma, perfiles de búsqueda configurables via APScheduler y notificaciones instantáneas por Telegram. Deduplicación via Supabase.",
+    p4_name: "Volume Profile", p4_status: "Producción", p4_type: "Indicador personalizado para NinjaTrader 8 · C#",
+    p4_desc: "Indicador de Volume Profile tick-by-tick para NinjaTrader 8 con seguimiento de datos de sesión, separación de volumen de compra/venta y cálculo de Value Area. Incluye exportación/importación de regiones vía CSV para análisis persistente entre sesiones.",
+    svc_title: "Servicios", svc_intro: "Lo que construyo para clientes. Alcance y precio dependen de la complejidad.",
+    svc1_name: "Asistentes IA y Automatización",
+    svc1_desc: "Pipelines de automatización de extremo a extremo conectando modelos de IA con tus herramientas existentes. Asistentes personalizados con fallback multi-capa, memoria, llamadas a herramientas y acceso multi-plataforma.",
+    svc1_price: "$300 – $2.000",
+    svc2_name: "Integración de APIs y Backends",
+    svc2_desc: "Conecta cualquier herramienta — Google Workspace, CRMs, pasarelas de pago, Telegram, GitHub. REST, OAuth2, GraphQL. Backends Python + FastAPI con manejo de errores y monitoreo incluido.",
+    svc2_price: "$200 – $1.200",
+    svc3_name: "Web Scraping y Bots",
+    svc3_desc: "Scraping anti-bot con undetected-chromedriver y Playwright. Monitoreo multi-plataforma con ejecuciones programadas. Bots de Telegram y Discord con IA, webhooks y teclados inline.",
+    svc3_price: "$150 – $600",
+    contact_title: "Contacto",
+    contact_intro: "¿Tienes un proceso que necesita automatización? Dime qué haces manualmente y te diré si puedo construir un sistema para eso.",
+    contact_upwork: "Ver perfil",
+    form_name: "Nombre", form_email: "Email", form_service: "Servicio",
+    form_opt0: "Seleccionar...", form_opt1: "Automatización IA", form_opt2: "Integración de API",
+    form_opt3: "Web Scraping", form_opt4: "Desarrollo de Bots", form_opt5: "Desarrollo Backend", form_opt6: "Otro",
+    form_message: "¿Qué necesitas automatizar?", form_send: "Enviar mensaje"
   },
-
   pt: {
-    nav_about:    "Sobre",
-    nav_skills:   "Skills",
-    nav_projects: "Projetos",
-    nav_services: "Serviços",
-    nav_contact:  "Contato",
-
-    hero_badge:      "Disponível para freelance",
-    hero_role:       "Desenvolvedor de Automação e IA",
-    hero_tagline_pre:  '"Eu construo ',
-    hero_tagline_em:   'funcionários digitais',
-    hero_tagline_post: ' — automações com IA que trabalham 24/7 para que você não precise."',
-    hero_video:      "Vídeo de apresentação em breve (HeyGen AI Avatar)",
-    cta_hire:        "Me contrate no Upwork",
-    cta_projects:    "Ver Projetos",
-
-    about_label:  "// sobre mim",
-    about_title:  "Construindo automações\nque realmente funcionam",
-    about_p1:     'Desenvolvedor de automação especializado em <strong>soluções com IA</strong>. Construo assistentes inteligentes, integrações de API e automações de fluxo de trabalho usando Python, FastAPI e modelos de IA modernos.',
-    about_p2:     'De assistentes pessoais de IA a pipelines de automação empresarial — transformo <strong>tarefas repetitivas em sistemas autônomos</strong> que economizam tempo e dinheiro real.',
-    about_p3:     'Baseado em <strong>São Paulo, Brasil</strong> · Disponível para trabalho freelance remoto globalmente.',
-    stat_projects:    "Projetos em produção",
-    stat_memory:      "Conversas indexadas na memória IA",
-    stat_ai:          "Camadas de IA (nunca offline)",
-    stat_integrations:"Integrações de API construídas",
-    avatar_title:  "Desenvolvedor de Automação e IA · São Paulo, BR",
-
-    skills_label: "// stack técnica",
-    skills_title: "Ferramentas e Tecnologias",
-    skills_desc:  "As tecnologias que uso para construir soluções de automação e sistemas com IA.",
-    skill_cat_ai_auto: "IA Automation & Workflow",
-    skill_cat_backend: "Python + FastAPI",
-    skill_cat_gws:     "Google Workspace",
-    skill_cat_tg:      "Desenvolvimento de Bots Telegram",
-    skill_cat_scraping:"Web Scraping",
-    skill_cat_api:     "Integração de API",
-    skill_cat_chrome:  "Extensões Chrome",
-    skill_cat_android: "Android Nativo",
-    skill_cat_db:      "Banco de Dados & Memória Vetorial",
-    skill_cat_infra:   "Infraestrutura",
-
-    projects_label: "// projetos",
-    projects_title: "O que eu construí",
-    projects_desc:  "Projetos reais em produção — não tutoriais, não apps de brinquedo.",
-
-    p1_title: "Jarvis — Assistente Pessoal de IA",
-    p1_desc:  "Assistente pessoal estilo Homem de Ferro com fallback de 3 camadas (Gemini→Groq→Ollama), 10+ integrações, 431+ conversas indexadas, acessível via app Android, extensão Chrome, bot Telegram e interface web.",
-    p1_f1: "3 camadas de IA — nunca offline (Gemini → Groq → Ollama)",
-    p1_f2: "10+ integrações: Google Workspace, Telegram, GitHub, Trello, Drive",
-    p1_f3: "App Android + extensão Chrome com failover automático PC/Nuvem",
-    p1_f4: "Bot do Telegram com webhook em tempo real e tool calling",
-    p1_f5: "Interação por voz — voz clonada (OpenVoice v2) + botão estilo WhatsApp",
-    p1_f6: "Memória vetorial — ChromaDB com 431+ conversas indexadas",
-
-    p2_title: "Job Hunter — Monitor Freelance",
-    p2_desc:  "Monitor automatizado multi-plataforma que escaneia 7 plataformas freelance com scraping anti-bot e notificações instantâneas no Telegram para novas oportunidades.",
-    p2_f1: "7 plataformas: Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, Fiverr",
-    p2_f2: "undetected-chromedriver com bypass anti-bot por plataforma",
-    p2_f3: "Perfis de busca configuráveis com APScheduler",
-    p2_f4: "Notificações Telegram instantâneas + deduplicação via hash",
-    p2_f5: "Histórico no Supabase — nunca veja a mesma vaga duas vezes",
-
-    p3_title: "Cash Flow Manager",
-    p3_desc:  "Rastreador de finanças pessoais com IA, transações recorrentes, sincronização com Google Sheets e function calling do Gemini AI para consultas em linguagem natural.",
-    p3_f1: "Visualizações semanal / quinzenal / mensal com projeções",
-    p3_f2: "Checkbox para despesas pagas com totais atualizados",
-    p3_f3: "Indicadores de saúde financeira com código de cores",
-    p3_f4: "Sincronização com Google Sheets + consultas IA em linguagem natural",
-
-    p4_title: "Indicadores Customizados NinjaTrader (C#)",
-    p4_desc:  "Indicadores C# para NinjaTrader 8: gerenciamento automatizado de regiões via CSV e detecção de Low Volume Nodes a partir de dados do Volume Profile para entradas precisas.",
-    p4_f1: "ExportYRegions / ImportYRegions — gerenciamento de regiões via CSV",
-    p4_f2: "AutoLVN — detecção automática de Low Volume Nodes",
-    p4_f3: "Compatível com ProVolumeProfileTickByTick",
-
-    status_prod:    "Produção",
-    status_working: "Funcionando",
-    status_built:   "Construído",
-    link_live:      "Demo ao vivo",
-
-    services_label: "// o que ofereço",
-    services_title: "Serviços",
-    services_desc:  "Não escrevo apenas código — construo sistemas que funcionam de forma autônoma, economizam tempo e escalam.",
-
-    svc1_title: "Assistentes IA Personalizados",
-    svc1_desc:  "Assistentes IA completos com fallback multi-camada (Gemini → Groq → Ollama), sistemas de memória, tool calling e acesso multiplataforma (web, Android, Telegram, Chrome extension).",
-    svc1_price: "$500 – $2.000",
-
-    svc2_title: "Engenheiro de Automação IA",
-    svc2_desc:  "Pipelines de automação end-to-end que conectam modelos de IA às suas ferramentas e dados. Da ideia à produção — Supabase, tarefas agendadas, notificações, zero manutenção.",
-    svc2_price: "$300 – $1.500",
-
-    svc3_title: "Especialista em Integração de API",
-    svc3_desc:  "Conecte qualquer ferramenta — Google Workspace, CRMs, gateways de pagamento, Telegram, GitHub, Trello e mais. REST, OAuth2, GraphQL. Tratamento de erros e monitoramento incluídos.",
-    svc3_price: "$200 – $800",
-
-    svc4_title: "Expert em Web Scraping",
-    svc4_desc:  "Scraping anti-bot com undetected-chromedriver e Playwright. Multi-plataforma, agendado, saída estruturada para bancos de dados ou APIs. Lida com CAPTCHAs, páginas dinâmicas e paginação.",
-    svc4_price: "$150 – $500",
-
-    svc5_title: "Desenvolvimento de Bot (Telegram / Discord)",
-    svc5_desc:  "Bots Telegram e Discord com IA, webhook, tool calling, teclados inline e notificações agendadas. Suporte ao cliente, alertas, interfaces de comandos — implantados e mantidos.",
-    svc5_price: "$200 – $600",
-
-    svc6_title: "Backend Python + FastAPI",
-    svc6_desc:  "Backends FastAPI prontos para produção com Supabase/PostgreSQL, autenticação, deploy em Render ou VPS, e Cloudflare Tunnel para arquitetura híbrida PC/nuvem.",
-    svc6_price: "$300 – $1.200",
-
-    test_label:       "// depoimentos",
-    test_title:       "O que dizem os clientes",
-    test_placeholder: "Primeiros projetos de clientes em breve. Construindo um histórico — começando com resultados que falam por si.",
-    test_cta:         "Seja meu primeiro cliente",
-
-    contact_label: "// contato",
-    contact_title: "Vamos construir algo",
-    contact_desc:  "Tem um processo repetitivo que precisa de automação? Vamos conversar.",
-    contact_avail: "Disponível para novos projetos. Resposta em 24h. Apenas trabalho remoto.",
-    form_name:     "Seu nome",
-    form_email:    "E-mail",
-    form_service:  "Serviço",
-    form_service_opt0: "Selecione um serviço...",
-    form_service_opt1: "Automação com IA",
-    form_service_opt2: "Integração de API",
-    form_service_opt3: "Web Scraping",
-    form_service_opt4: "Desenvolvimento de Bot",
-    form_service_opt5: "Automação de Fluxos",
-    form_service_opt6: "Desenvolvimento Backend",
-    form_service_opt7: "Outro",
-    form_message:  "Me conte sobre seu projeto",
-    form_submit:   "Enviar Mensagem",
-
-    footer_copy: "© 2026 Felipe Wolff · São Paulo, Brasil",
+    nav_about: "Sobre", nav_work: "Projetos", nav_services: "Serviços", nav_contact: "Contato",
+    hero_title: "Eu construo sistemas que funcionam sem você.",
+    hero_sub: "Engenheiro de automação em São Paulo. Python, IA, APIs — tudo que faz trabalho manual desaparecer.",
+    hero_cta: "Me contrate no Upwork",
+    hero_avail: "Disponível para freelance",
+    about_title: "Sobre",
+    about_p1: "Minha especialidade é transformar processos repetitivos em sistemas autônomos. Se uma tarefa exige que alguém faça login, verifique algo, copie dados ou envie uma mensagem por agenda — eu construo o sistema que faz isso no lugar.",
+    about_p2: "Meu trabalho fica na interseção entre engenharia backend e IA: Python e FastAPI para a infraestrutura, modelos de linguagem para a inteligência, e APIs para conectar tudo. O resultado é software que funciona 24 horas sem supervisão.",
+    about_p3: "Quatro produtos finalizados e em produção. Dois apps publicados em web e Android a partir de um único código. Mais de dez integrações de API construídas e mantidas. Baseado em São Paulo, trabalhando remotamente com clientes no mundo todo.",
+    about_facts: "São Paulo, Brasil\nRemoto · Disponibilidade total",
+    work_title: "Projetos", work_intro: "Produtos finalizados em produção. Sem protótipos, sem tutoriais.",
+    p1_name: "CashFlow", p1_status: "Produção", p1_type: "App de finanças pessoais · Web + Android",
+    p1_desc: "Sistema completo de finanças pessoais com sete módulos: dashboard, transações, método de alocação 6-Jarros, plano de eliminação de dívidas Dabasir, desafio financeiro de 30 dias, rastreamento de renda extra e gestão completa de dados. Funciona como app web e APK Android construído do mesmo código HTML via Capacitor 8. Todos os dados ficam no dispositivo; backup no Google Drive via OAuth dá ao usuário propriedade total. Zero custo de servidor.",
+    p1_h1: "Um único arquivo HTML no Capacitor 8 — um código, duas plataformas",
+    p1_h2: "Backup no Google Drive via OAuth (scope drive.file) — o usuário é dono dos dados",
+    p1_h3: "Lógica de arraste: despesas não pagas acumulam automaticamente entre meses",
+    p1_link: "app.tacianawolff.com.br",
+    p2_name: "Tracker Diário", p2_status: "Produção", p2_type: "Rastreamento de hábitos e saúde · Android + Web",
+    p2_desc: "Rastreador diário de consistência com streaks, publicado como app nativo Android (Kotlin WebView) e app web. Persistência tripla: localStorage para velocidade, Google Drive para portabilidade, Supabase para sync em tempo real. Google Sign-In com decode JWT e sessões persistentes. Sem npm, sem Capacitor — Kotlin puro envolvendo uma interface web.",
+    p2_link: "tracker.tacianawolff.com.br",
+    p3_name: "Job Hunter", p3_status: "Produção", p3_type: "Monitor de vagas freelance multi-plataforma",
+    p3_desc: "Scanner automatizado que monitora sete plataformas freelance — Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed e Fiverr. Usa undetected-chromedriver com bypass anti-bot por plataforma, perfis de busca configuráveis via APScheduler e notificações instantâneas via Telegram. Deduplicação via Supabase.",
+    p4_name: "Volume Profile", p4_status: "Produção", p4_type: "Indicador customizado para NinjaTrader 8 · C#",
+    p4_desc: "Indicador de Volume Profile tick-by-tick para NinjaTrader 8 com rastreamento de dados de sessão, separação de volume de compra/venda e cálculo de Value Area. Inclui exportação/importação de regiões via CSV para análise persistente entre sessões.",
+    svc_title: "Serviços", svc_intro: "O que eu construo para clientes. Escopo e preço dependem da complexidade.",
+    svc1_name: "Assistentes IA e Automação",
+    svc1_desc: "Pipelines de automação ponta a ponta conectando modelos de IA às suas ferramentas existentes. Assistentes customizados com fallback multi-camada, memória, chamada de ferramentas e acesso multi-plataforma.",
+    svc1_price: "R$1.500 – R$10.000",
+    svc2_name: "Integração de APIs e Backends",
+    svc2_desc: "Conecte qualquer ferramenta — Google Workspace, CRMs, gateways de pagamento, Telegram, GitHub. REST, OAuth2, GraphQL. Backends Python + FastAPI com tratamento de erros e monitoramento incluído.",
+    svc2_price: "R$1.000 – R$6.000",
+    svc3_name: "Web Scraping e Bots",
+    svc3_desc: "Scraping anti-bot com undetected-chromedriver e Playwright. Monitoramento multi-plataforma com execuções agendadas. Bots de Telegram e Discord com IA, webhooks e teclados inline.",
+    svc3_price: "R$750 – R$3.000",
+    contact_title: "Contato",
+    contact_intro: "Tem um processo que precisa ser automatizado? Me diga o que você faz manualmente e eu digo se consigo construir um sistema pra isso.",
+    contact_upwork: "Ver perfil",
+    form_name: "Nome", form_email: "Email", form_service: "Serviço",
+    form_opt0: "Selecionar...", form_opt1: "Automação IA", form_opt2: "Integração de API",
+    form_opt3: "Web Scraping", form_opt4: "Desenvolvimento de Bots", form_opt5: "Desenvolvimento Backend", form_opt6: "Outro",
+    form_message: "O que você precisa automatizar?", form_send: "Enviar mensagem"
   }
 };
 
-/* ── Language Engine ────────────────────────────────────────── */
-let currentLang = 'en';
+let currentLang = localStorage.getItem('lang') || 'en';
 
 function setLang(lang) {
   currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('.nav-lang button').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+  });
+
   const t = i18n[lang];
+  if (!t) return;
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key] !== undefined) {
       if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-        // placeholder handled separately
-      } else if (key.startsWith('about_p') || key.startsWith('contact_avail')) {
-        el.innerHTML = t[key];
+        // skip
       } else {
-        el.textContent = t[key];
+        el.innerHTML = t[key].replace(/\n/g, '<br>');
       }
     }
   });
-
-  // Update html lang attribute
-  document.documentElement.lang = lang;
-
-  // Update active button
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
-  });
-
-  // Close mobile menu if open
-  document.getElementById('nav-links').classList.remove('open');
 }
 
-/* ── Mobile Menu ────────────────────────────────────────────── */
-function toggleMenu() {
-  document.getElementById('nav-links').classList.toggle('open');
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
 }
 
-/* ── Scroll Animations ──────────────────────────────────────── */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+// close mobile nav on link click
+document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
   });
-}, { threshold: 0.1 });
+});
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-/* ── Active nav link on scroll ──────────────────────────────── */
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(section => {
-    const top = section.offsetTop - 100;
-    if (window.scrollY >= top) current = section.getAttribute('id');
-  });
-  navLinks.forEach(link => {
-    link.style.color = link.getAttribute('href') === `#${current}`
-      ? 'var(--text)' : '';
-  });
-}, { passive: true });
+// init
+setLang(currentLang);
 </script>
-
 </body>
 </html>
