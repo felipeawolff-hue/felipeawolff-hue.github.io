@@ -145,6 +145,48 @@ const MON_URL='https://api.tacianawolff.com.br/api/monitor';
 const MON_IDS=['ram','cpu','disk','cont','tok'];
 const MON_TITLES={ram:'💾 RAM',cpu:'🔥 CPU (load)',disk:'💿 Disco',cont:'🐳 Containers',tok:'🧮 Tokens'};
 
+// ═══════════════════ PERSIST (Supabase — sync entre devices) ═══════════════════
+const SUPA_URL='https://fpuerkceromijuqcawgo.supabase.co';
+const SUPA_KEY='sb_publishable_9Z26tvcQAlqNCvwCQOrjIg__X1pnech';
+const USER_ID='felipe';
+const LAYOUT_URL=`${SUPA_URL}/rest/v1/dashboard_layout?user_id=eq.${USER_ID}`;
+const SUPA_HEADERS={apikey:SUPA_KEY,Authorization:`Bearer ${SUPA_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'};
+let _LAYOUT={lane_order:null,lane_sizes:{},card_order:{}};
+let _saveTimer=null;
+
+async function loadLayout(){
+  try{
+    const r=await fetch(LAYOUT_URL,{headers:SUPA_HEADERS});
+    if(!r.ok)return;
+    const rows=await r.json();
+    if(rows[0]?.layout)Object.assign(_LAYOUT,rows[0].layout);
+  }catch(e){}
+}
+function saveLayout(){
+  clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(()=>{
+    fetch(LAYOUT_URL,{method:'PATCH',headers:SUPA_HEADERS,body:JSON.stringify({layout:_LAYOUT,updated_at:new Date().toISOString()})}).catch(()=>{});
+  },400);
+}
+function getLaneOrder(){return _LAYOUT.lane_order;}
+function setLaneOrder(seq){_LAYOUT.lane_order=seq;saveLayout();}
+function getLaneSize(id){return _LAYOUT.lane_sizes?.[id]||null;}
+function setLaneSize(id,w,h){_LAYOUT.lane_sizes=_LAYOUT.lane_sizes||{};_LAYOUT.lane_sizes[id]={w,h};saveLayout();}
+function getCardOrder(laneId){return _LAYOUT.card_order?.[laneId]||null;}
+function setCardOrder(laneId,ids){_LAYOUT.card_order=_LAYOUT.card_order||{};_LAYOUT.card_order[laneId]=ids;saveLayout();}
+function sortByLayout(items,laneId){
+  const order=getCardOrder(laneId);
+  if(!order?.length)return items;
+  const byId=Object.fromEntries(items.map(i=>[i.id,i]));
+  const ordered=order.map(id=>byId[id]).filter(Boolean);
+  const rest=items.filter(i=>!order.includes(i.id));
+  return[...ordered,...rest];
+}
+function captureCardOrder(laneBody){
+  const ids=[...laneBody.querySelectorAll('.card[data-id],.sc[data-id]')].map(e=>e.dataset.id);
+  setCardOrder(laneBody.dataset.lane,ids);
+}
+
 const P=[
   {id:'jarvis',lane:'projetos',title:'Jarvis v5.0',status:'Pausado',progress:30,pilar:'Core Infrastructure',priority:'P2',
     desc:'AI Harness OS — 6 pilares (File System, Guides, State, Sensors, Memory, Tools)',
@@ -433,11 +475,11 @@ function renderBoard(){
   const seq=saved?saved:LANES.map(l=>l.id);
 
   function laneHTML(lane){
-    const cards=lane.id==='projetos'?P.filter(p=>!p.parent).map(cardHTML).join(''):
-      lane.id==='saude'?SAUDE.map(sectionHTML).join(''):
-      lane.id==='espiritual'?ESPIR.map(sectionHTML).join(''):
+    const cards=lane.id==='projetos'?sortByLayout(P.filter(p=>!p.parent),'projetos').map(cardHTML).join(''):
+      lane.id==='saude'?sortByLayout(SAUDE,'saude').map(sectionHTML).join(''):
+      lane.id==='espiritual'?sortByLayout(ESPIR,'espiritual').map(sectionHTML).join(''):
       lane.id==='server'?MON_IDS.map(monHTML).join(''):
-      FIN.map(sectionHTML).join('');
+      sortByLayout(FIN,'financeiro').map(sectionHTML).join('');
     const cnt=lane.id==='projetos'?P.filter(p=>!p.parent).length:
       lane.id==='saude'?SAUDE.length:lane.id==='espiritual'?ESPIR.length:
       lane.id==='server'?MON_IDS.length:FIN.length;
@@ -649,6 +691,10 @@ function initCardDrag(){
     body.addEventListener('drop',e=>{
       e.preventDefault();
       body.closest('.lane').classList.remove('drag-over');
+      captureCardOrder(body);
+      // Se o card veio de outra lane, salvar a ordem da lane de origem também
+      const dragging=document.querySelector('.card.dragging');
+      document.querySelectorAll('.lane-body').forEach(b=>{if(b!==body)captureCardOrder(b);});
     });
   });
 }
@@ -781,19 +827,15 @@ function cleanBreaks(board){
 }
 
 function saveLaneOrder(){
-  try{
-    const board=document.getElementById('board');
-    const seq=[];
-    [...board.children].forEach(c=>{
-      if(c.classList.contains('lane'))seq.push(c.dataset.lane);
-      else if(c.classList.contains('lane-break'))seq.push('|');
-    });
-    localStorage.setItem('dash-lane-order',JSON.stringify(seq));
-  }catch(e){}
+  const board=document.getElementById('board');
+  const seq=[];
+  [...board.children].forEach(c=>{
+    if(c.classList.contains('lane'))seq.push(c.dataset.lane);
+    else if(c.classList.contains('lane-break'))seq.push('|');
+  });
+  setLaneOrder(seq);
 }
-function loadLaneOrder(){
-  try{const s=localStorage.getItem('dash-lane-order');return s?JSON.parse(s):null;}catch(e){return null;}
-}
+function loadLaneOrder(){return getLaneOrder();}
 
 // ═══════════════════ LANE RESIZE (corner — W+H) ═══════════════════
 
@@ -822,12 +864,8 @@ function initLaneResize(){
   });
 }
 
-function saveLaneSize(id,w,h){
-  try{const d=JSON.parse(localStorage.getItem('dash-lane-sizes')||'{}');d[id]={w,h};localStorage.setItem('dash-lane-sizes',JSON.stringify(d));}catch(e){}
-}
-function loadLaneSize(id){
-  try{const d=JSON.parse(localStorage.getItem('dash-lane-sizes')||'{}');return d[id]||null;}catch(e){return null;}
-}
+function saveLaneSize(id,w,h){setLaneSize(id,w,h);}
+function loadLaneSize(id){return getLaneSize(id);}
 
 // ═══════════════════ CARD RESIZE (corner — W+H) ═══════════════════
 
@@ -929,8 +967,7 @@ function initMonitor(){
 }
 
 // ═══════════════════ INIT ═══════════════════
-renderBoard();
-initMonitor();
+loadLayout().then(()=>{renderBoard();initMonitor();});
 </script>
 </body>
 </html>
