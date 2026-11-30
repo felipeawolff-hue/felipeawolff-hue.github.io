@@ -138,7 +138,12 @@ const LANES=[
   {id:'saude',icon:'💚',title:'Saúde',color:'#3FB950'},
   {id:'espiritual',icon:'🕊️',title:'Espiritual',color:'#BC8CFF'},
   {id:'financeiro',icon:'💰',title:'Financeiro',color:'#D29922'},
+  {id:'server',icon:'🖥️',title:'Jarvis-server',color:'#B76E79'},
 ];
+
+const MON_URL='https://api.tacianawolff.com.br/api/monitor';
+const MON_IDS=['ram','cpu','disk','cont','tok'];
+const MON_TITLES={ram:'💾 RAM',cpu:'🔥 CPU (load)',disk:'💿 Disco',cont:'🐳 Containers',tok:'🧮 Tokens'};
 
 const P=[
   {id:'jarvis',lane:'projetos',title:'Jarvis v5.0',status:'Pausado',progress:30,pilar:'Core Infrastructure',priority:'P2',
@@ -431,9 +436,11 @@ function renderBoard(){
     const cards=lane.id==='projetos'?P.filter(p=>!p.parent).map(cardHTML).join(''):
       lane.id==='saude'?SAUDE.map(sectionHTML).join(''):
       lane.id==='espiritual'?ESPIR.map(sectionHTML).join(''):
+      lane.id==='server'?MON_IDS.map(monHTML).join(''):
       FIN.map(sectionHTML).join('');
     const cnt=lane.id==='projetos'?P.filter(p=>!p.parent).length:
-      lane.id==='saude'?SAUDE.length:lane.id==='espiritual'?ESPIR.length:FIN.length;
+      lane.id==='saude'?SAUDE.length:lane.id==='espiritual'?ESPIR.length:
+      lane.id==='server'?MON_IDS.length:FIN.length;
     const sz=loadLaneSize(lane.id);
     const sty=`border-top:3px solid ${lane.color};${sz?`flex-basis:${sz.w}px;height:${sz.h}px`:''}`;
     return`<div class="lane" data-lane="${lane.id}" style="${sty}">
@@ -857,8 +864,73 @@ function toggleTheme(){
 }
 (function(){try{const s=localStorage.getItem('dash-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();
 
+// ═══════════════════ MONITOR (Jarvis-server) ═══════════════════
+
+function monHTML(id){
+  return`<div class="sc" data-id="mon-${id}">
+    <h4>${MON_TITLES[id]}</h4>
+    <div class="mono" id="mon-${id}-v" style="font-size:.95rem;font-weight:600;color:var(--text)">—</div>
+    <div class="pw"><div class="pb" id="mon-${id}-bar" style="width:0%;background:var(--text-muted)"></div></div>
+    <div style="font-size:.68rem;color:var(--text-muted);margin-top:4px" id="mon-${id}-sub">carregando…</div>
+    <div class="card-rz" onmousedown="startCardResize(event)"></div>
+  </div>`;
+}
+
+function monColor(pct){
+  if(pct>=85)return'var(--red)';
+  if(pct>=70)return'var(--yellow)';
+  return'var(--green)';
+}
+function setMon(id,val,sub,pct,color){
+  const v=document.getElementById(`mon-${id}-v`);
+  const b=document.getElementById(`mon-${id}-bar`);
+  const s=document.getElementById(`mon-${id}-sub`);
+  if(v)v.textContent=val;
+  if(s)s.textContent=sub;
+  if(b){b.style.width=(pct==null?0:Math.min(100,pct))+'%';b.style.background=color||'var(--text-muted)';}
+}
+
+async function fetchMonitor(){
+  try{
+    const r=await fetch(MON_URL,{cache:'no-store'});
+    if(!r.ok)throw new Error('http '+r.status);
+    const d=await r.json();
+    // RAM
+    const ram=d.ram||{};
+    setMon('ram',`${ram.pct||0}%`,`${ram.used_mb||0} / ${ram.total_mb||0} MB`,ram.pct,monColor(ram.pct||0));
+    // CPU (2 cores no A1.Flex → 100% = load 2.0)
+    const cpu=d.cpu||{};
+    const load=cpu.load_1m||0;
+    const cpuPct=Math.round(load/2*100);
+    setMon('cpu',`${load.toFixed(2)}`,`1m / 5m / 15m: ${load.toFixed(2)} ${(cpu.load_5m||0).toFixed(2)} ${(cpu.load_15m||0).toFixed(2)}`,cpuPct,monColor(cpuPct));
+    // Disk
+    const dk=d.disk||{};
+    setMon('disk',`${dk.pct||0}%`,`${dk.used_gb||0} / ${dk.total_gb||0} GB`,dk.pct,monColor(dk.pct||0));
+    // Containers
+    const cs=d.containers||[];
+    const up=cs.filter(c=>c.state==='running').length;
+    setMon('cont',`${up} / ${cs.length}`,cs.map(c=>c.name).join(', ')||'nenhum',cs.length?up/cs.length*100:0,up===cs.length?'var(--green)':'var(--yellow)');
+    // Tokens
+    const co=d.consumo||{};
+    const tot=co.total_tokens||0;
+    const provs=(co.providers||[]).map(p=>`${p.provider}: ${(p.tokens/1000).toFixed(1)}k`).join(' · ')||'sem dados';
+    setMon('tok',`${(tot/1000).toFixed(1)}k`,provs,null,'var(--accent)');
+  }catch(e){
+    MON_IDS.forEach(id=>{
+      const s=document.getElementById(`mon-${id}-sub`);
+      if(s){s.textContent='api offline';s.style.color='var(--red)';}
+    });
+  }
+}
+
+function initMonitor(){
+  fetchMonitor();
+  setInterval(fetchMonitor,30000);
+}
+
 // ═══════════════════ INIT ═══════════════════
 renderBoard();
+initMonitor();
 </script>
 </body>
 </html>
