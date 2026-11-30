@@ -321,8 +321,17 @@
     /* ── Services ─────────────────────────────── */
     .services-list {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 2rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 2rem;
+    }
+
+    .service-hero {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: block;
     }
 
     .service h3 {
@@ -332,17 +341,44 @@
       margin-bottom: 0.5rem;
     }
 
-    .service p {
-      font-size: 0.875rem;
-      color: var(--muted);
+    .service > p {
+      font-size: 0.9375rem;
+      color: var(--text);
       margin-bottom: 0.75rem;
       line-height: 1.65;
     }
 
-    .service-price {
+    .service-examples {
+      list-style: none;
+      margin: 0.5rem 0 0.75rem;
+      padding: 0;
+    }
+    .service-examples li {
+      padding-left: 1.125rem;
+      position: relative;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      margin-bottom: 0.25rem;
+    }
+    .service-examples li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .service-tech,
+    .service-alt {
+      margin-top: 0.375rem;
       font-size: 0.8125rem;
+      color: var(--light);
+      line-height: 1.5;
+    }
+    .service-tech .label,
+    .service-alt .label {
+      color: var(--muted);
       font-weight: 500;
-      color: var(--text);
     }
 
     /* ── Contact ──────────────────────────────── */
@@ -634,21 +670,85 @@
     <p class="section-intro" data-i18n="svc_intro">What I build for clients. Scope and price depend on complexity.</p>
 
     <div class="services-list">
+
       <div class="service">
-        <h3 data-i18n="svc1_name">AI Assistants &amp; Automation</h3>
-        <p data-i18n="svc1_desc">End-to-end automation pipelines connecting AI models to your existing tools. Custom assistants with multi-layer fallback, memory, tool calling, and multi-platform access. From idea to production.</p>
-        <span class="service-price" data-i18n="svc1_price">$300 &ndash; $2,000</span>
+        <img class="service-hero" src="img/service-1.png" alt="Business automation">
+        <h3 data-i18n="svc1_name">1. Business Task &amp; Process Automation</h3>
+        <p data-i18n="svc1_desc">Automating repetitive tasks that consume work hours &mdash; form filling, data extraction, document processing, scheduled monitoring, and admin routines. Your team stops copy-pasting between tools.</p>
+        <ul class="service-examples">
+          <li data-i18n="svc1_ex1">Employees no longer copy data between spreadsheets</li>
+          <li data-i18n="svc1_ex2">Prices and competitors monitored automatically</li>
+          <li data-i18n="svc1_ex3">Reports generated and delivered without human action</li>
+        </ul>
+        <p class="service-tech"><span class="label" data-i18n="svc_tech_label">Tools I've used:</span> <span data-i18n="svc1_tech">Python, Playwright, Selenium, BeautifulSoup, PyAutoGUI, REST APIs</span></p>
+        <p class="service-alt"><span class="label" data-i18n="svc_alt_label">Equivalent ecosystems:</span> <span data-i18n="svc1_alt">Zapier, n8n, Make, UiPath, Power Automate</span></p>
       </div>
+
       <div class="service">
-        <h3 data-i18n="svc2_name">API Integration &amp; Backends</h3>
-        <p data-i18n="svc2_desc">Connect any tools &mdash; Google Workspace, CRMs, payment gateways, Telegram, GitHub. REST, OAuth2, GraphQL. Python + FastAPI backends with error handling and monitoring included.</p>
-        <span class="service-price" data-i18n="svc2_price">$200 &ndash; $1,200</span>
+        <img class="service-hero" src="img/service-2.jpg" alt="AI assistants">
+        <h3 data-i18n="svc2_name">2. AI Assistants &amp; Intelligent Agents</h3>
+        <p data-i18n="svc2_desc">Custom AI assistants trained on your data, chatbots that actually understand your business, and agents that execute tasks instead of just answering questions. Multiple model providers with automatic fallback.</p>
+        <ul class="service-examples">
+          <li data-i18n="svc2_ex1">An assistant that answers questions about your products and services</li>
+          <li data-i18n="svc2_ex2">A virtual employee that queries internal documentation</li>
+          <li data-i18n="svc2_ex3">A system that reads incoming requests and routes them to the right department</li>
+        </ul>
+        <p class="service-tech"><span class="label" data-i18n="svc_tech_label">Tools I've used:</span> <span data-i18n="svc2_tech">Claude, Gemini, GPT, Groq, Mistral, Ollama, ChromaDB, RAG pipelines</span></p>
+        <p class="service-alt"><span class="label" data-i18n="svc_alt_label">Equivalent ecosystems:</span> <span data-i18n="svc2_alt">OpenAI, Anthropic API, LangChain, LlamaIndex, Pinecone, Weaviate</span></p>
       </div>
+
       <div class="service">
-        <h3 data-i18n="svc3_name">Web Scraping &amp; Bots</h3>
-        <p data-i18n="svc3_desc">Anti-bot scraping with undetected-chromedriver and Playwright. Multi-platform monitoring with scheduled runs and structured output. Telegram and Discord bots with AI, webhooks, and inline keyboards.</p>
-        <span class="service-price" data-i18n="svc3_price">$150 &ndash; $600</span>
+        <img class="service-hero" src="img/service-3.png" alt="Custom systems and apps">
+        <h3 data-i18n="svc3_name">3. Custom Systems &amp; Applications</h3>
+        <p data-i18n="svc3_desc">Internal tools and dashboards built for your exact workflow, replacing spreadsheets and manual processes. Web + Android from a single codebase, accessible by computer or phone.</p>
+        <ul class="service-examples">
+          <li data-i18n="svc3_ex1">A system to manage clients, sales, or inventory</li>
+          <li data-i18n="svc3_ex2">A dashboard to track KPIs and business results</li>
+          <li data-i18n="svc3_ex3">An app for employees to log activities on the go</li>
+        </ul>
+        <p class="service-tech"><span class="label" data-i18n="svc_tech_label">Tools I've used:</span> <span data-i18n="svc3_tech">Python, FastAPI, JavaScript, HTML, Kotlin, Capacitor, Jetpack Compose</span></p>
+        <p class="service-alt"><span class="label" data-i18n="svc_alt_label">Equivalent ecosystems:</span> <span data-i18n="svc3_alt">Node.js, Django, Flask, Flutter, React Native</span></p>
       </div>
+
+      <div class="service">
+        <img class="service-hero" src="img/service-4.png" alt="Platform integration">
+        <h3 data-i18n="svc4_name">4. Platform &amp; System Integration</h3>
+        <p data-i18n="svc4_desc">Connecting tools that don't talk to each other. Form submissions updating CRMs, sales triggering inventory and notifications, messages centralized across channels, calendars syncing with everything.</p>
+        <ul class="service-examples">
+          <li data-i18n="svc4_ex1">A contact form that auto-feeds your CRM and notifies the team</li>
+          <li data-i18n="svc4_ex2">A sale that updates stock and sends the receipt automatically</li>
+          <li data-i18n="svc4_ex3">Messages from WhatsApp, Instagram, and email centralized in one inbox</li>
+        </ul>
+        <p class="service-tech"><span class="label" data-i18n="svc_tech_label">Tools I've used:</span> <span data-i18n="svc4_tech">Google Workspace, Gmail, Calendar, Drive, Instagram, Meta, Telegram, WhatsApp, REST APIs, Webhooks</span></p>
+        <p class="service-alt"><span class="label" data-i18n="svc_alt_label">Equivalent ecosystems:</span> <span data-i18n="svc4_alt">Zapier, Make, Pipedream, Microsoft 365, Salesforce, HubSpot</span></p>
+      </div>
+
+      <div class="service">
+        <img class="service-hero" src="img/service-5.png" alt="Databases and cloud">
+        <h3 data-i18n="svc5_name">5. Databases, Storage &amp; Cloud Infrastructure</h3>
+        <p data-i18n="svc5_desc">Structured databases, secure storage, user access control, and cloud hosting for systems that need to run 24/7. From a small internal tool to a scalable application serving clients worldwide.</p>
+        <ul class="service-examples">
+          <li data-i18n="svc5_ex1">Store thousands of records without depending on spreadsheets</li>
+          <li data-i18n="svc5_ex2">Role-based permissions: each user sees only what they should</li>
+          <li data-i18n="svc5_ex3">An application that runs continuously online and scales as you grow</li>
+        </ul>
+        <p class="service-tech"><span class="label" data-i18n="svc_tech_label">Tools I've used:</span> <span data-i18n="svc5_tech">PostgreSQL, Supabase, Oracle Cloud, Docker, Cloudflare, Caddy, Let's Encrypt</span></p>
+        <p class="service-alt"><span class="label" data-i18n="svc_alt_label">Equivalent ecosystems:</span> <span data-i18n="svc5_alt">AWS (RDS, EC2, S3), Microsoft Azure, Google Cloud, DigitalOcean, Hetzner</span></p>
+      </div>
+
+      <div class="service">
+        <img class="service-hero" src="img/service-6.png" alt="Data analysis">
+        <h3 data-i18n="svc6_name">6. Data Analysis &amp; Specialized Solutions</h3>
+        <p data-i18n="svc6_desc">Processing large volumes of data, identifying patterns, and building specialized tools for specific industries. Document OCR, trading indicators, market analysis, behavioral tracking.</p>
+        <ul class="service-examples">
+          <li data-i18n="svc6_ex1">Identify customer behavior patterns from raw data</li>
+          <li data-i18n="svc6_ex2">Turn scattered information into organized reports automatically</li>
+          <li data-i18n="svc6_ex3">Specialized tools: trading indicators, OCR pipelines, market monitors</li>
+        </ul>
+        <p class="service-tech"><span class="label" data-i18n="svc_tech_label">Tools I've used:</span> <span data-i18n="svc6_tech">Python, Tesseract OCR, C#, .NET, NinjaTrader 8, pandas, report generation</span></p>
+        <p class="service-alt"><span class="label" data-i18n="svc_alt_label">Equivalent ecosystems:</span> <span data-i18n="svc6_alt">R, Google AppSheet, Power BI, Tableau, MetaTrader</span></p>
+      </div>
+
     </div>
   </div>
 </section>
@@ -747,16 +847,51 @@ const i18n = {
     p3_desc: "Automated scanner that monitors seven freelance platforms — Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed, and Fiverr — for matching opportunities. Uses undetected-chromedriver with per-platform anti-bot bypass, configurable search profiles via APScheduler, and instant Telegram notifications. Deduplication through Supabase prevents duplicate alerts.",
     p4_name: "Volume Profile", p4_status: "Production", p4_type: "NinjaTrader 8 custom indicator · C#",
     p4_desc: "Custom tick-by-tick Volume Profile indicator for NinjaTrader 8 with session data tracking, buy/sell volume separation, and Value Area calculation. Includes region export/import via CSV for persistent analysis across sessions. Built as the foundation for advanced market structure tools.",
-    svc_title: "Services", svc_intro: "What I build for clients. Scope and price depend on complexity.",
-    svc1_name: "AI Assistants & Automation",
-    svc1_desc: "End-to-end automation pipelines connecting AI models to your existing tools. Custom assistants with multi-layer fallback, memory, tool calling, and multi-platform access. From idea to production.",
-    svc1_price: "$300 – $2,000",
-    svc2_name: "API Integration & Backends",
-    svc2_desc: "Connect any tools — Google Workspace, CRMs, payment gateways, Telegram, GitHub. REST, OAuth2, GraphQL. Python + FastAPI backends with error handling and monitoring included.",
-    svc2_price: "$200 – $1,200",
-    svc3_name: "Web Scraping & Bots",
-    svc3_desc: "Anti-bot scraping with undetected-chromedriver and Playwright. Multi-platform monitoring with scheduled runs and structured output. Telegram and Discord bots with AI, webhooks, and inline keyboards.",
-    svc3_price: "$150 – $600",
+    svc_title: "Solutions I Deliver", svc_intro: "Six problem areas where I turn technical tools into real business outcomes.",
+    svc_tech_label: "Tools I've used:",
+    svc_alt_label: "Equivalent ecosystems:",
+    svc1_name: "1. Business Task & Process Automation",
+    svc1_desc: "Automating repetitive tasks that consume work hours — form filling, data extraction, document processing, scheduled monitoring, and admin routines. Your team stops copy-pasting between tools.",
+    svc1_ex1: "Employees no longer copy data between spreadsheets",
+    svc1_ex2: "Prices and competitors monitored automatically",
+    svc1_ex3: "Reports generated and delivered without human action",
+    svc1_tech: "Python, Playwright, Selenium, BeautifulSoup, PyAutoGUI, REST APIs",
+    svc1_alt: "Zapier, n8n, Make, UiPath, Power Automate",
+    svc2_name: "2. AI Assistants & Intelligent Agents",
+    svc2_desc: "Custom AI assistants trained on your data, chatbots that actually understand your business, and agents that execute tasks instead of just answering questions. Multiple model providers with automatic fallback.",
+    svc2_ex1: "An assistant that answers questions about your products and services",
+    svc2_ex2: "A virtual employee that queries internal documentation",
+    svc2_ex3: "A system that reads incoming requests and routes them to the right department",
+    svc2_tech: "Claude, Gemini, GPT, Groq, Mistral, Ollama, ChromaDB, RAG pipelines",
+    svc2_alt: "OpenAI, Anthropic API, LangChain, LlamaIndex, Pinecone, Weaviate",
+    svc3_name: "3. Custom Systems & Applications",
+    svc3_desc: "Internal tools and dashboards built for your exact workflow, replacing spreadsheets and manual processes. Web + Android from a single codebase, accessible by computer or phone.",
+    svc3_ex1: "A system to manage clients, sales, or inventory",
+    svc3_ex2: "A dashboard to track KPIs and business results",
+    svc3_ex3: "An app for employees to log activities on the go",
+    svc3_tech: "Python, FastAPI, JavaScript, HTML, Kotlin, Capacitor, Jetpack Compose",
+    svc3_alt: "Node.js, Django, Flask, Flutter, React Native",
+    svc4_name: "4. Platform & System Integration",
+    svc4_desc: "Connecting tools that don't talk to each other. Form submissions updating CRMs, sales triggering inventory and notifications, messages centralized across channels, calendars syncing with everything.",
+    svc4_ex1: "A contact form that auto-feeds your CRM and notifies the team",
+    svc4_ex2: "A sale that updates stock and sends the receipt automatically",
+    svc4_ex3: "Messages from WhatsApp, Instagram, and email centralized in one inbox",
+    svc4_tech: "Google Workspace, Gmail, Calendar, Drive, Instagram, Meta, Telegram, WhatsApp, REST APIs, Webhooks",
+    svc4_alt: "Zapier, Make, Pipedream, Microsoft 365, Salesforce, HubSpot",
+    svc5_name: "5. Databases, Storage & Cloud Infrastructure",
+    svc5_desc: "Structured databases, secure storage, user access control, and cloud hosting for systems that need to run 24/7. From a small internal tool to a scalable application serving clients worldwide.",
+    svc5_ex1: "Store thousands of records without depending on spreadsheets",
+    svc5_ex2: "Role-based permissions: each user sees only what they should",
+    svc5_ex3: "An application that runs continuously online and scales as you grow",
+    svc5_tech: "PostgreSQL, Supabase, Oracle Cloud, Docker, Cloudflare, Caddy, Let's Encrypt",
+    svc5_alt: "AWS (RDS, EC2, S3), Microsoft Azure, Google Cloud, DigitalOcean, Hetzner",
+    svc6_name: "6. Data Analysis & Specialized Solutions",
+    svc6_desc: "Processing large volumes of data, identifying patterns, and building specialized tools for specific industries. Document OCR, trading indicators, market analysis, behavioral tracking.",
+    svc6_ex1: "Identify customer behavior patterns from raw data",
+    svc6_ex2: "Turn scattered information into organized reports automatically",
+    svc6_ex3: "Specialized tools: trading indicators, OCR pipelines, market monitors",
+    svc6_tech: "Python, Tesseract OCR, C#, .NET, NinjaTrader 8, pandas, report generation",
+    svc6_alt: "R, Google AppSheet, Power BI, Tableau, MetaTrader",
     contact_title: "Contact",
     contact_intro: "Have a process that needs automating? Tell me what you're doing manually and I'll tell you if I can build a system for it.",
     contact_upwork: "View profile",
@@ -790,16 +925,51 @@ const i18n = {
     p3_desc: "Escáner automatizado que monitorea siete plataformas freelance — Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed y Fiverr. Usa undetected-chromedriver con bypass anti-bot por plataforma, perfiles de búsqueda configurables via APScheduler y notificaciones instantáneas por Telegram. Deduplicación via Supabase.",
     p4_name: "Volume Profile", p4_status: "Producción", p4_type: "Indicador personalizado para NinjaTrader 8 · C#",
     p4_desc: "Indicador de Volume Profile tick-by-tick para NinjaTrader 8 con seguimiento de datos de sesión, separación de volumen de compra/venta y cálculo de Value Area. Incluye exportación/importación de regiones vía CSV para análisis persistente entre sesiones.",
-    svc_title: "Servicios", svc_intro: "Lo que construyo para clientes. Alcance y precio dependen de la complejidad.",
-    svc1_name: "Asistentes IA y Automatización",
-    svc1_desc: "Pipelines de automatización de extremo a extremo conectando modelos de IA con tus herramientas existentes. Asistentes personalizados con fallback multi-capa, memoria, llamadas a herramientas y acceso multi-plataforma.",
-    svc1_price: "$300 – $2.000",
-    svc2_name: "Integración de APIs y Backends",
-    svc2_desc: "Conecta cualquier herramienta — Google Workspace, CRMs, pasarelas de pago, Telegram, GitHub. REST, OAuth2, GraphQL. Backends Python + FastAPI con manejo de errores y monitoreo incluido.",
-    svc2_price: "$200 – $1.200",
-    svc3_name: "Web Scraping y Bots",
-    svc3_desc: "Scraping anti-bot con undetected-chromedriver y Playwright. Monitoreo multi-plataforma con ejecuciones programadas. Bots de Telegram y Discord con IA, webhooks y teclados inline.",
-    svc3_price: "$150 – $600",
+    svc_title: "Soluciones que Entrego", svc_intro: "Seis áreas donde transformo herramientas técnicas en resultados reales para tu negocio.",
+    svc_tech_label: "Herramientas que he usado:",
+    svc_alt_label: "Ecosistemas equivalentes:",
+    svc1_name: "1. Automatización de Tareas y Procesos",
+    svc1_desc: "Automatizo tareas repetitivas que consumen horas de trabajo — llenado de formularios, extracción de datos, procesamiento de documentos, monitoreo programado y rutinas administrativas. Tu equipo deja de copiar y pegar entre herramientas.",
+    svc1_ex1: "Los empleados ya no copian datos entre hojas de cálculo",
+    svc1_ex2: "Precios y competidores monitoreados automáticamente",
+    svc1_ex3: "Reportes generados y entregados sin acción humana",
+    svc1_tech: "Python, Playwright, Selenium, BeautifulSoup, PyAutoGUI, APIs REST",
+    svc1_alt: "Zapier, n8n, Make, UiPath, Power Automate",
+    svc2_name: "2. Asistentes de IA y Agentes Inteligentes",
+    svc2_desc: "Asistentes de IA personalizados entrenados con tus datos, chatbots que realmente entienden tu negocio, y agentes que ejecutan tareas en vez de solo responder preguntas. Múltiples proveedores de modelo con fallback automático.",
+    svc2_ex1: "Un asistente que responde dudas sobre productos y servicios",
+    svc2_ex2: "Un empleado virtual que consulta la documentación interna",
+    svc2_ex3: "Un sistema que lee solicitudes y las enruta al departamento correcto",
+    svc2_tech: "Claude, Gemini, GPT, Groq, Mistral, Ollama, ChromaDB, pipelines RAG",
+    svc2_alt: "OpenAI, Anthropic API, LangChain, LlamaIndex, Pinecone, Weaviate",
+    svc3_name: "3. Sistemas y Aplicaciones Personalizadas",
+    svc3_desc: "Herramientas internas y dashboards construidos para tu flujo de trabajo exacto, reemplazando hojas de cálculo y procesos manuales. Web + Android desde un solo código, accesible por computador o celular.",
+    svc3_ex1: "Un sistema para gestionar clientes, ventas o inventario",
+    svc3_ex2: "Un dashboard para seguir KPIs y resultados",
+    svc3_ex3: "Una app para que los empleados registren actividades en terreno",
+    svc3_tech: "Python, FastAPI, JavaScript, HTML, Kotlin, Capacitor, Jetpack Compose",
+    svc3_alt: "Node.js, Django, Flask, Flutter, React Native",
+    svc4_name: "4. Integración de Plataformas y Sistemas",
+    svc4_desc: "Conecto herramientas que no se comunican entre sí. Formularios alimentando el CRM, ventas disparando inventario y notificaciones, mensajes centralizados de varios canales, agenda sincronizando con todo.",
+    svc4_ex1: "Un formulario de contacto que alimenta el CRM y notifica al equipo",
+    svc4_ex2: "Una venta que actualiza el stock y envía el recibo automáticamente",
+    svc4_ex3: "Mensajes de WhatsApp, Instagram y email centralizados en una bandeja",
+    svc4_tech: "Google Workspace, Gmail, Calendar, Drive, Instagram, Meta, Telegram, WhatsApp, APIs REST, Webhooks",
+    svc4_alt: "Zapier, Make, Pipedream, Microsoft 365, Salesforce, HubSpot",
+    svc5_name: "5. Bases de Datos, Almacenamiento e Infraestructura en la Nube",
+    svc5_desc: "Bases de datos estructuradas, almacenamiento seguro, control de acceso de usuarios y hosting en la nube para sistemas que necesitan correr 24/7. Desde una pequeña herramienta interna hasta una aplicación escalable sirviendo clientes en todo el mundo.",
+    svc5_ex1: "Almacena miles de registros sin depender de hojas de cálculo",
+    svc5_ex2: "Permisos por rol: cada usuario ve solo lo que debe",
+    svc5_ex3: "Una aplicación que corre online continuamente y escala conforme creces",
+    svc5_tech: "PostgreSQL, Supabase, Oracle Cloud, Docker, Cloudflare, Caddy, Let's Encrypt",
+    svc5_alt: "AWS (RDS, EC2, S3), Microsoft Azure, Google Cloud, DigitalOcean, Hetzner",
+    svc6_name: "6. Análisis de Datos y Soluciones Especializadas",
+    svc6_desc: "Procesamiento de grandes volúmenes de datos, identificación de patrones y construcción de herramientas especializadas para industrias específicas. OCR de documentos, indicadores de trading, análisis de mercado, seguimiento de comportamiento.",
+    svc6_ex1: "Identifica patrones de comportamiento de clientes a partir de datos crudos",
+    svc6_ex2: "Convierte información dispersa en reportes organizados automáticamente",
+    svc6_ex3: "Herramientas especializadas: indicadores de trading, pipelines OCR, monitores de mercado",
+    svc6_tech: "Python, Tesseract OCR, C#, .NET, NinjaTrader 8, pandas, generación de reportes",
+    svc6_alt: "R, Google AppSheet, Power BI, Tableau, MetaTrader",
     contact_title: "Contacto",
     contact_intro: "¿Tienes un proceso que necesita automatización? Dime qué haces manualmente y te diré si puedo construir un sistema para eso.",
     contact_upwork: "Ver perfil",
@@ -833,16 +1003,51 @@ const i18n = {
     p3_desc: "Scanner automatizado que monitora sete plataformas freelance — Upwork, Freelancer, Workana, 99Freelas, LinkedIn, Indeed e Fiverr. Usa undetected-chromedriver com bypass anti-bot por plataforma, perfis de busca configuráveis via APScheduler e notificações instantâneas via Telegram. Deduplicação via Supabase.",
     p4_name: "Volume Profile", p4_status: "Produção", p4_type: "Indicador customizado para NinjaTrader 8 · C#",
     p4_desc: "Indicador de Volume Profile tick-by-tick para NinjaTrader 8 com rastreamento de dados de sessão, separação de volume de compra/venda e cálculo de Value Area. Inclui exportação/importação de regiões via CSV para análise persistente entre sessões.",
-    svc_title: "Serviços", svc_intro: "O que eu construo para clientes. Escopo e preço dependem da complexidade.",
-    svc1_name: "Assistentes IA e Automação",
-    svc1_desc: "Pipelines de automação ponta a ponta conectando modelos de IA às suas ferramentas existentes. Assistentes customizados com fallback multi-camada, memória, chamada de ferramentas e acesso multi-plataforma.",
-    svc1_price: "R$1.500 – R$10.000",
-    svc2_name: "Integração de APIs e Backends",
-    svc2_desc: "Conecte qualquer ferramenta — Google Workspace, CRMs, gateways de pagamento, Telegram, GitHub. REST, OAuth2, GraphQL. Backends Python + FastAPI com tratamento de erros e monitoramento incluído.",
-    svc2_price: "R$1.000 – R$6.000",
-    svc3_name: "Web Scraping e Bots",
-    svc3_desc: "Scraping anti-bot com undetected-chromedriver e Playwright. Monitoramento multi-plataforma com execuções agendadas. Bots de Telegram e Discord com IA, webhooks e teclados inline.",
-    svc3_price: "R$750 – R$3.000",
+    svc_title: "Soluções que Entrego", svc_intro: "Seis áreas onde transformo ferramentas técnicas em resultados reais para o seu negócio.",
+    svc_tech_label: "Ferramentas que já usei:",
+    svc_alt_label: "Ecossistemas equivalentes:",
+    svc1_name: "1. Automação de Tarefas e Processos",
+    svc1_desc: "Automatizo tarefas repetitivas que consomem horas de trabalho — preenchimento de formulários, extração de dados, processamento de documentos, monitoramento agendado e rotinas administrativas. Seu time para de copiar e colar entre ferramentas.",
+    svc1_ex1: "Funcionários não precisam mais copiar dados entre planilhas",
+    svc1_ex2: "Preços e concorrentes monitorados automaticamente",
+    svc1_ex3: "Relatórios gerados e enviados sem ação humana",
+    svc1_tech: "Python, Playwright, Selenium, BeautifulSoup, PyAutoGUI, APIs REST",
+    svc1_alt: "Zapier, n8n, Make, UiPath, Power Automate",
+    svc2_name: "2. Assistentes de IA e Agentes Inteligentes",
+    svc2_desc: "Assistentes de IA customizados treinados com seus dados, chatbots que realmente entendem seu negócio, e agentes que executam tarefas em vez de só responder perguntas. Múltiplos provedores de modelo com fallback automático.",
+    svc2_ex1: "Um assistente que responde dúvidas sobre produtos e serviços",
+    svc2_ex2: "Um funcionário virtual que consulta a documentação interna",
+    svc2_ex3: "Um sistema que lê solicitações e encaminha pro setor certo",
+    svc2_tech: "Claude, Gemini, GPT, Groq, Mistral, Ollama, ChromaDB, pipelines RAG",
+    svc2_alt: "OpenAI, Anthropic API, LangChain, LlamaIndex, Pinecone, Weaviate",
+    svc3_name: "3. Sistemas e Aplicativos Personalizados",
+    svc3_desc: "Ferramentas internas e dashboards construídos pro seu fluxo de trabalho exato, substituindo planilhas e processos manuais. Web + Android a partir de um único código, acessível por computador ou celular.",
+    svc3_ex1: "Um sistema pra gerenciar clientes, vendas ou estoque",
+    svc3_ex2: "Um dashboard pra acompanhar KPIs e resultados",
+    svc3_ex3: "Um app pros funcionários registrarem atividades em campo",
+    svc3_tech: "Python, FastAPI, JavaScript, HTML, Kotlin, Capacitor, Jetpack Compose",
+    svc3_alt: "Node.js, Django, Flask, Flutter, React Native",
+    svc4_name: "4. Integração de Plataformas e Sistemas",
+    svc4_desc: "Conecto ferramentas que não conversam entre si. Formulários alimentando o CRM, vendas disparando estoque e notificações, mensagens centralizadas de vários canais, agenda sincronizando com tudo.",
+    svc4_ex1: "Um formulário de contato que alimenta o CRM e notifica o time",
+    svc4_ex2: "Uma venda que atualiza o estoque e envia o comprovante automaticamente",
+    svc4_ex3: "Mensagens de WhatsApp, Instagram e email centralizadas em uma caixa",
+    svc4_tech: "Google Workspace, Gmail, Calendar, Drive, Instagram, Meta, Telegram, WhatsApp, APIs REST, Webhooks",
+    svc4_alt: "Zapier, Make, Pipedream, Microsoft 365, Salesforce, HubSpot",
+    svc5_name: "5. Bancos de Dados, Armazenamento e Nuvem",
+    svc5_desc: "Bancos de dados estruturados, armazenamento seguro, controle de acesso de usuários e hospedagem em nuvem pra sistemas que precisam rodar 24/7. Da pequena ferramenta interna até aplicação escalável atendendo clientes no mundo todo.",
+    svc5_ex1: "Armazene milhares de registros sem depender de planilhas",
+    svc5_ex2: "Permissões por papel: cada usuário vê só o que deve",
+    svc5_ex3: "Uma aplicação que roda online continuamente e escala com o crescimento",
+    svc5_tech: "PostgreSQL, Supabase, Oracle Cloud, Docker, Cloudflare, Caddy, Let's Encrypt",
+    svc5_alt: "AWS (RDS, EC2, S3), Microsoft Azure, Google Cloud, DigitalOcean, Hetzner",
+    svc6_name: "6. Análise de Dados e Soluções Especializadas",
+    svc6_desc: "Processamento de grandes volumes de dados, identificação de padrões e construção de ferramentas especializadas pra setores específicos. OCR de documentos, indicadores de trading, análise de mercado, rastreamento comportamental.",
+    svc6_ex1: "Identifique padrões de comportamento de clientes a partir de dados brutos",
+    svc6_ex2: "Transforme informações dispersas em relatórios organizados automaticamente",
+    svc6_ex3: "Ferramentas especializadas: indicadores de trading, pipelines OCR, monitores de mercado",
+    svc6_tech: "Python, Tesseract OCR, C#, .NET, NinjaTrader 8, pandas, geração de relatórios",
+    svc6_alt: "R, Google AppSheet, Power BI, Tableau, MetaTrader",
     contact_title: "Contato",
     contact_intro: "Tem um processo que precisa ser automatizado? Me diga o que você faz manualmente e eu digo se consigo construir um sistema pra isso.",
     contact_upwork: "Ver perfil",
