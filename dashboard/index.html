@@ -43,9 +43,9 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif}
 /* CARDS */
 .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden;min-height:40px;flex:0 0 auto;width:100%}
 .card:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-1px)}
-.card.dragging{opacity:.35;transform:scale(.95)}
-.card[draggable]{cursor:grab}
-.card[draggable]:active{cursor:grabbing}
+.card.dragging,.sc.dragging{opacity:.35;transform:scale(.95)}
+.card[draggable],.sc[draggable]{cursor:grab}
+.card[draggable]:active,.sc[draggable]:active{cursor:grabbing}
 .card-t{font-size:.85rem;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:5px}
 .card-d{font-size:.75rem;color:var(--text-dim);line-height:1.4}
 .card-m{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
@@ -530,7 +530,7 @@ function cardHTML(p){
 
 function sectionHTML(c){
   if(c.type==='link')
-    return`<div class="sc" data-id="${c.id}"><h4>${c.title}</h4><div class="card-d">${c.desc}</div><div style="margin-top:6px"><a href="${c.url}" target="_blank">${c.url.replace('https://','')}</a></div>${c.extra?`<div style="font-size:.68rem;color:var(--text-muted);margin-top:3px">${c.extra}</div>`:''}<div class="card-rz" onmousedown="startCardResize(event)"></div></div>`;
+    return`<div class="sc" draggable="true" data-id="${c.id}"><h4>${c.title}</h4><div class="card-d">${c.desc}</div><div style="margin-top:6px"><a href="${c.url}" target="_blank">${c.url.replace('https://','')}</a></div>${c.extra?`<div style="font-size:.68rem;color:var(--text-muted);margin-top:3px">${c.extra}</div>`:''}<div class="card-rz" onmousedown="startCardResize(event)"></div></div>`;
   if(c.type==='project')
     return`<div class="card" draggable="true" data-id="${c.id}" onclick="if(!_rz)openDetail('${c.id}')">
       <div class="card-t">${c.title}</div><div class="card-d">${c.desc}</div>
@@ -540,7 +540,7 @@ function sectionHTML(c){
     </div>`;
   if(c.type==='finance'){
     const s=c.receita-c.despesa,sc=s>=0?'var(--green)':'var(--red)';
-    return`<div class="sc" data-id="${c.id}" style="cursor:pointer" onclick="if(!_rz)openFinanceDetail()">
+    return`<div class="sc" draggable="true" data-id="${c.id}" style="cursor:pointer" onclick="if(!_rz)openFinanceDetail()">
       <h4>${c.title}</h4>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0;text-align:center">
         <div><div style="font-size:.65rem;color:var(--text-muted)">Receita</div><div style="font-size:1rem;font-weight:600;color:var(--green)">${R$(c.receita)}</div></div>
@@ -552,8 +552,8 @@ function sectionHTML(c){
     </div>`;
   }
   if(c.type==='potes')
-    return`<div class="sc" data-id="${c.id}"><h4>${c.title} <span style="font-size:.68rem;color:var(--text-muted)">(base ${R$(c.base)})</span></h4><ul>${c.potes.map(p=>`<li><span class="v">${p.p}%</span> ${p.n} — <span class="mono">${R$(c.base*p.p/100)}</span></li>`).join('')}</ul><div class="card-rz" onmousedown="startCardResize(event)"></div></div>`;
-  return`<div class="sc" data-id="${c.id}"><h4>${c.title}</h4><ul>${c.items.map(i=>`<li><span class="v">${i.l}</span> — ${i.v}</li>`).join('')}</ul><div class="card-rz" onmousedown="startCardResize(event)"></div></div>`;
+    return`<div class="sc" draggable="true" data-id="${c.id}"><h4>${c.title} <span style="font-size:.68rem;color:var(--text-muted)">(base ${R$(c.base)})</span></h4><ul>${c.potes.map(p=>`<li><span class="v">${p.p}%</span> ${p.n} — <span class="mono">${R$(c.base*p.p/100)}</span></li>`).join('')}</ul><div class="card-rz" onmousedown="startCardResize(event)"></div></div>`;
+  return`<div class="sc" draggable="true" data-id="${c.id}"><h4>${c.title}</h4><ul>${c.items.map(i=>`<li><span class="v">${i.l}</span> — ${i.v}</li>`).join('')}</ul><div class="card-rz" onmousedown="startCardResize(event)"></div></div>`;
 }
 
 // ═══════════════════ DETAIL PAGE ═══════════════════
@@ -663,7 +663,7 @@ function openFinanceDetail(){
 // ═══════════════════ CARD DRAG & DROP ═══════════════════
 
 function initCardDrag(){
-  document.querySelectorAll('.card[draggable]').forEach(card=>{
+  document.querySelectorAll('.card[draggable],.sc[draggable]').forEach(card=>{
     card.addEventListener('dragstart',e=>{
       if(e.target.closest('.lane-hdr'))return;
       card.classList.add('dragging');
@@ -905,7 +905,7 @@ function toggleTheme(){
 // ═══════════════════ MONITOR (Jarvis-server) ═══════════════════
 
 function monHTML(id){
-  return`<div class="sc" data-id="mon-${id}">
+  return`<div class="sc" draggable="true" data-id="mon-${id}">
     <h4>${MON_TITLES[id]}</h4>
     <div class="mono" id="mon-${id}-v" style="font-size:.95rem;font-weight:600;color:var(--text)">—</div>
     <div class="pw"><div class="pb" id="mon-${id}-bar" style="width:0%;background:var(--text-muted)"></div></div>
